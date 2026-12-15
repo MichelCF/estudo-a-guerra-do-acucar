@@ -18,30 +18,47 @@ A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário �
 
 ### Pranchas
 
-1. **A Reforma divide a Europa (1517 a 1600).** Lutero, Calvino, Henrique VIII e a reação católica.
-2. **O Sacro Império Romano-Germânico.** O que era e por que não é o mesmo que "Império Habsburgo".
-3. **A eleição do imperador.** Os sete eleitores e a Bula de Ouro, de 1356.
+As pranchas seguem a ordem das datas, agrupadas em quatro partes do capítulo. As marcadas como *comentário* são acréscimos fora do livro. O que passa do capítulo 1 fica numa parte à parte, no fim.
+
+**Prelúdio**
+
+1. **O Sacro Império Romano-Germânico.** O que era e por que não é o mesmo que "Império Habsburgo".
+2. **A eleição do imperador.** Os sete eleitores e a Bula de Ouro, de 1356.
+3. **A Reforma divide a Europa (1517 a 1600).** Lutero, Calvino, Henrique VIII e a reação católica.
 4. **A herança de Carlos V (1519).** Como os casamentos juntaram meia Europa num só rei.
 5. **As três frentes de Carlos V (1520 a 1555).** França, otomanos e príncipes protestantes, e como uma frente atrapalhava a outra.
+
+**A consolidação da Espanha**
+
 6. **A herança se divide em dois ramos (1556).** Filipe II, a prata da América e o Mediterrâneo disputado com os turcos.
-7. **A revolta e o duque de Alba (1568).** Filipe II reprime, Guilherme de Orange reage, começa a Guerra dos Oitenta Anos.
-8. **União Ibérica (1580).** Portugal e o Brasil passam ao rei da Espanha.
+7. **União Ibérica (1580).** Portugal e o Brasil passam ao rei da Espanha.
+
+**A guerra com os Países Baixos**
+
+8. **A revolta e o duque de Alba (1568).** Filipe II reprime, Guilherme de Orange reage, começa a Guerra dos Oitenta Anos.
 9. **Nascem as Províncias Unidas (1581).** Os holandeses renegam Filipe II.
-10. **O açúcar passa pela Holanda (1580 a 1600).** O Brasil produz; os holandeses transportam, refinam, revendem e financiam. Com rotas no mapa.
-11. **Quem produzia e quem refinava (por volta de 1600).** Acréscimo, fora do livro: a produção vai do Mediterrâneo às ilhas do Atlântico e ao Brasil; o refino vai de Veneza a Antuérpia e a Amsterdã.
+10. **O açúcar passa pela Holanda (1580 a 1600).** O Brasil produz; os holandeses transportam, refinam, revendem e financiam.
+11. **Quem produzia e quem refinava (por volta de 1600).** *Comentário.* A produção vai do Mediterrâneo às ilhas do Atlântico e ao Brasil; o refino vai de Veneza a Antuérpia e a Amsterdã.
 12. **Do embargo às colônias (1585 a 1602).** Portugal entra nas guerras da Espanha, vem o corso, Filipe II apreende navios, e os holandeses vão à África, à Ásia e à América do Sul.
-13. **As companhias: VOC e WIC (1602 e 1621).** Exército privado sob controle estatal: carta de privilégio, soberania delegada, soldados contratados, e a diferença entre as duas.
-14. **A Trégua dos Doze Anos (1609 a 1621).** Paz na Europa, guerra além da linha; melhor para os holandeses, fôlego para a Espanha, amargura para Portugal.
-15. **Para onde isso leva (1621 em diante).** Nasce a WIC, e vêm Salvador (1624) e Pernambuco (1630).
-16. **A Bahia: perder no mar, resistir em terra (1624 a 1625).** A WIC toma Salvador; a resistência em emboscadas segura os holandeses dentro dos muros até a Jornada dos Vassalos. Com o litoral em escala detalhada.
+13. **A Trégua dos Doze Anos (1609 a 1621).** Paz na Europa, guerra além da linha; melhor para os holandeses, fôlego para a Espanha, amargura para Portugal.
+14. **Spilbergen: perder no mar, resistir em terra (1614 a 1615).** Em plena trégua, uma frota da VOC para no Brasil e é repelida em terra. Com o litoral em escala detalhada.
+
+**A criação da WIC**
+
+15. **As companhias: VOC e WIC (1602 e 1621).** Exército privado sob controle estatal: carta de privilégio, soberania delegada, soldados contratados, e a diferença entre as duas.
+
+**Adiante, fora do capítulo 1**
+
+16. **Para onde isso leva (1621 em diante).** Salvador (1624) e Pernambuco (1630), só como horizonte.
+17. **A Bahia: a WIC chega ao Brasil (1624 a 1625).** Antecipa o que o livro ainda vai contar; fica para quando a leitura chegar lá.
 
 ### Resumo
-
-**A Reforma.** Começa em 1517, com as 95 teses de Lutero em Wittenberg, dentro do Sacro Império. Dá origem ao luteranismo, ao calvinismo (Genebra, depois os Países Baixos) e ao anglicanismo (1534). Na época, a religião do rei era a do reino, e por isso a divisão religiosa virou guerra.
 
 **Sacro Império ≠ Habsburgo.** O Império, de Carlos Magno (800) e Oto I (962), era um mosaico de principados com um imperador eleito. Os Habsburgo são uma família que, a partir de 1438, ganhou quase todas as eleições. A família ficou enorme por casamentos: Maria de Borgonha trouxe os Países Baixos, e Joana de Castela trouxe a Espanha.
 
 **A eleição.** As regras são da Bula de Ouro (1356). Votavam sete eleitores: os arcebispos de Mainz, Colônia e Trier, o rei da Boêmia, o conde palatino do Reno, o duque da Saxônia e o marquês de Brandemburgo. Votavam em Frankfurt e vencia a maioria. O eleito era "Rei dos Romanos" e virava imperador com a coroação. Os Habsburgo ganhavam por serem ricos, por terem o voto da Boêmia desde 1526 e porque compravam votos. Em 1519, Carlos gastou mais de 800 mil florins, em boa parte emprestados pelos Fugger.
+
+**A Reforma.** Começa em 1517, com as 95 teses de Lutero em Wittenberg, dentro do Sacro Império. Dá origem ao luteranismo, ao calvinismo (Genebra, depois os Países Baixos) e ao anglicanismo (1534). Na época, a religião do rei era a do reino, e por isso a divisão religiosa virou guerra.
 
 **As três frentes de Carlos V.** O homem mais poderoso da Europa, e por isso temido pelos vizinhos, lutou contra a França, contra os otomanos de Solimão e contra os príncipes protestantes. As frentes se cruzavam: a França católica se aliou aos turcos (1536), e a ameaça turca obrigava Carlos a depender dos príncipes alemães, inclusive dos protestantes. Depois da Paz de Augsburgo (1555), abdicou.
 
@@ -57,7 +74,7 @@ A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário �
 
 **A Trégua dos Doze Anos (1609 a 1621).** Pelo livro: depois da morte de Filipe II vem uma trégua de 12 anos, com uma cláusula amarga, pois o cessar-fogo valia para a Europa e o Brasil ficava exposto; foi mais benéfica para os holandeses, embora a Espanha aliviasse as dívidas. Acréscimos: Filipe II morre em 1598, a trégua é de 1609, assinada em Antuérpia sob Filipe III e o duque de Lerma, depois das falências de 1596 e 1607; não houve paz "além da linha", e a amargura era sobretudo portuguesa; os holandeses ganham reconhecimento como estados livres e a volta aos portos ibéricos, e a Espanha não obtém culto católico, saída das Índias nem reabertura do Escalda. Ligação minha: em 1621 a trégua acaba, volta o embargo e nasce a WIC. Curiosidade: Oldenbarnevelt, o homem da trégua, é executado em 1619.
 
-**A Bahia (1624 a 1625).** Pelo livro: a coroa espanhola não se importava muito com o Brasil; diante dos navios holandeses parte da população fugia, mas em terra resistia quase como guerrilha, e a Bahia é o exemplo. Acréscimos: "não se importava" é meia verdade (pouca defesa antes, resposta enorme depois, e parte da queixa vinha dos portugueses); no mar os holandeses eram superiores, em terra a vantagem trocava de lado; maio de 1624, Salvador cai e o governador é preso; o bispo D. Marcos Teixeira organiza a resistência e Johan van Dorth morre numa emboscada; em 1625 a Jornada dos Vassalos (cerca de 50 navios, mais de 12 mil homens, sob D. Fadrique de Toledo) retoma a cidade. Ligação minha: sem o Recôncavo e seus engenhos, tomar o porto não dava açúcar.
+**Spilbergen (1614 a 1615).** Pelo livro: a coroa espanhola não se importava muito com o Brasil; diante dos navios holandeses parte da população fugia, mas em terra resistia quase como guerrilha até afugentar os invasores, e o exemplo é Joris van Spilbergen, em 1614. Para conferir no livro: as notas ligam o caso à Bahia, mas as fontes que consultei põem os desembarques em Ilha Grande (dezembro de 1614) e em São Vicente e Santos (1615). Acréscimos: Spilbergen comandava uma frota da VOC (seis navios, cerca de 750 homens) a caminho da Ásia pelo Estreito de Magalhães, com ordem de atacar possessões espanholas em plena trégua; "não se importava" é meia verdade; no mar os holandeses eram superiores, mas a frota dependia da terra para água e comida, e em terra a vantagem trocava de lado.
 
 **A cadeia até o Brasil:**
 1. Em 1556, os Países Baixos ficam com Filipe II.
@@ -66,6 +83,8 @@ A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário �
 4. Em 1581, as Províncias Unidas renegam Filipe II.
 5. Em 1621, a trégua acaba e nasce a WIC.
 6. Em 1624 e 1630, vêm os ataques ao Brasil.
+
+**Adiante, fora do capítulo 1: a Bahia (1624 a 1625).** Maio de 1624, a WIC toma Salvador e prende o governador; o bispo D. Marcos Teixeira organiza a resistência e Johan van Dorth morre numa emboscada; em 1625 a Jornada dos Vassalos (cerca de 50 navios, mais de 12 mil homens, sob D. Fadrique de Toledo) retoma a cidade. É a outra metade do "não se importava": pouca defesa antes, resposta enorme depois. Ligação minha: sem o Recôncavo e seus engenhos, tomar o porto não dava açúcar.
 
 ### Perguntas para pensar
 
@@ -79,12 +98,12 @@ A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário �
 3. Se o refino tivesse ficado em Antuérpia, que voltou a ser espanhola, os holandeses teriam o mesmo interesse no Brasil?
 3. Qual a vantagem para um Estado de fazer a guerra por meio de uma empresa, em vez do próprio exército? E qual o risco?
 3. Se a trégua tivesse virado paz definitiva em 1621, a WIC teria sido criada mesmo assim?
-3. A guerrilha sozinha teria expulsado os holandeses de Salvador, ou só os manteve presos até a armada chegar?
+3. Contra uma frota que só queria água e comida, fugir e emboscar bastava. E contra uma frota que viesse para ficar?
 3. Fechar os portos parecia punir os holandeses. Por que acabou empurrando-os para o Brasil?
 4. Por que uma empresa privada, a WIC, e não o governo holandês, faz a guerra no Brasil?
 
 ## Créditos
 
 - Retratos: Wikimedia Commons, obras em domínio público.
-- Contornos dos países: Natural Earth, pelo pacote `world-atlas`. Usam fronteiras de hoje, como aproximação. As pranchas muito aproximadas, como a da Bahia, carregam o contorno em escala 1:10m.
-- Pinturas: Abraham Janssens (1614), Andrés López Polanco (c. 1617), ateliê de Michiel van Mierevelt, Andries van Eertvelt (c. 1624) e Juan Bautista Maíno (1635), Wikimedia Commons.
+- Contornos dos países: Natural Earth, pelo pacote `world-atlas`. Usam fronteiras de hoje, como aproximação. As pranchas muito aproximadas, como as de Spilbergen e da Bahia, carregam o contorno em escala 1:10m.
+- Pinturas e gravuras: gravura da viagem de Spilbergen (1619), Abraham Janssens (1614), Andrés López Polanco (c. 1617), ateliê de Michiel van Mierevelt, Andries van Eertvelt (c. 1624) e Juan Bautista Maíno (1635), Wikimedia Commons.

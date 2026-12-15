@@ -117,6 +117,9 @@ figure.plate svg.map{display:block;width:100%;height:auto;user-select:none}
 .index .ttl{font-family:var(--display)}
 .index .ttl i{color:var(--ink-soft);font-size:.9em}
 .index .lead{border-bottom:1.5px dotted var(--rule);transform:translateY(-5px)}
+.index li.part{font-family:var(--display-sc);font-size:16px;color:var(--ink-soft);letter-spacing:.03em;margin:20px 0 4px;padding:0 4px 5px;border-bottom:1px solid var(--rule)}
+.index li.part:first-child{margin-top:0}
+.index .tag{font-family:var(--display-sc);font-size:.72em;color:var(--ink-faint);margin-left:.3em}
 .index .fol{font-family:var(--display);color:var(--ink-soft);font-variant-numeric:oldstyle-nums}
 .index li button:hover .ttl,.index li button[aria-current="true"] .ttl{color:var(--esp)}
 .index li button[aria-current="true"] .num{color:var(--esp)}
@@ -227,6 +230,8 @@ const IMG = {
   oldenbarnevelt: W+'4/48/Johan_van_Oldenbarnevelt_%281547-1619%29%2C_by_workshop_of_Michiel_Jansz_van_Mierevelt.jpg/330px-Johan_van_Oldenbarnevelt_%281547-1619%29%2C_by_workshop_of_Michiel_Jansz_van_Mierevelt.jpg',
   filipe3: W+'5/5f/Felipe_III_de_Espa%C3%B1a.jpg/330px-Felipe_III_de_Espa%C3%B1a.jpg',
   paz1614: W+'f/f4/Abraham_janssens_peace_and_plenty.jpg/330px-Abraham_janssens_peace_and_plenty.jpg',
+  spilbergen: W+'8/8d/Joris_van_Spilbergen_1568-1620.png/330px-Joris_van_Spilbergen_1568-1620.png',
+  svicente1615: W+'0/08/Aankomst_van_de_zes_schepen_bij_St._Vincent%2C_1615_St._Vincent_%28titel_op_object%29_Afbeeldinghe_van_Capo_Sint_Vincent_in_Brasilien%2C_aldaer_onse_Schepen_ververschen%2C_RP-P-OB-80.298.jpg/330px-thumbnail.jpg',
   ataque1624: W+'0/01/Attack_on_San_Salvador_RMG_BHC0268.tiff/lossy-page1-330px-Attack_on_San_Salvador_RMG_BHC0268.tiff.jpg',
   bahia1625: W+'8/81/La_recuperaci%C3%B3n_de_Bah%C3%ADa%2C_Ma%C3%ADno.jpg/330px-La_recuperaci%C3%B3n_de_Bah%C3%ADa%2C_Ma%C3%ADno.jpg',
   alba: W+'7/7e/Willem_Key_-_Don_Fernando_%C3%81lvarez_de_Toledo%2C_III_duque_de_Alba%2C_Fundaci%C3%B3n_Casa_de_Alba.jpg/330px-Willem_Key_-_Don_Fernando_%C3%81lvarez_de_Toledo%2C_III_duque_de_Alba%2C_Fundaci%C3%B3n_Casa_de_Alba.jpg'
@@ -237,7 +242,7 @@ const CRED = {
   bula:'Selo de ouro da Bula de 1356', eleicao:'Codex Balduini, c. 1340: os sete eleitores escolhem Henrique VII',
   orange:'Adriaen Thomasz. Key, c. 1579', sebastiao:'Cristóvão de Morais, c. 1572', maximiliano:'Albrecht Dürer, 1519',
   joana:'Retrato flamengo, c. 1500', solimao:'Atribuído a Ticiano, c. 1530', francisco:'Jean Clouet, c. 1530',
-  lepanto:'Laureys a Castro, século XVII', viena1529:'Gravura do cerco de Viena, 1529', augsburgo:'Impressão do tratado de Augsburgo, 1555', alba:'Willem Key, c. 1568', acao:'Ação da VOC, 9 de setembro de 1606', oldenbarnevelt:'Ateliê de Michiel van Mierevelt', filipe3:'Andrés López Polanco, c. 1617', paz1614:'Abraham Janssens, 1614: a Paz e a Abundância amarram as flechas da guerra', ataque1624:'Andries van Eertvelt, c. 1624: o ataque a Salvador', bahia1625:'Juan Bautista Maíno, 1635: A recuperação da Bahia'
+  lepanto:'Laureys a Castro, século XVII', viena1529:'Gravura do cerco de Viena, 1529', augsburgo:'Impressão do tratado de Augsburgo, 1555', alba:'Willem Key, c. 1568', acao:'Ação da VOC, 9 de setembro de 1606', oldenbarnevelt:'Ateliê de Michiel van Mierevelt', filipe3:'Andrés López Polanco, c. 1617', paz1614:'Abraham Janssens, 1614: a Paz e a Abundância amarram as flechas da guerra', spilbergen:'Joris van Spilbergen, retrato do século XVII', svicente1615:'Gravura da viagem de Spilbergen (1619): os seis navios em São Vicente', ataque1624:'Andries van Eertvelt, c. 1624: o ataque a Salvador', bahia1625:'Juan Bautista Maíno, 1635: A recuperação da Bahia'
 };
 const LL = {
   wit:[12.65,51.87], gen:[6.14,46.2], lon:[-0.13,51.5], rom:[12.5,41.9], tre:[11.12,46.07], vie:[16.37,48.21],
@@ -247,7 +252,7 @@ const LL = {
   pav:[9.16,45.19], moh:[18.68,45.99], tun:[10.18,36.81], aug:[10.9,48.37], ist:[28.98,41.01], lep:[21.2,38.25], par:[2.35,48.86], nor:[5.6,52.6],
   gda:[18.65,54.35], ban:[106.15,-6.02], mou:[-1.25,5.1], gui:[-58.3,6.8], cor:[-27,33],
   mdr:[-16.9,32.65], stp:[6.6,0.3], sdo:[-69.9,18.5], ven:[12.34,45.44], ant:[4.4,51.22], cab:[18.47,-34.36], bat:[106.85,-6.2],
-  rcv:[-38.85,-12.55], arr:[-38.47,-13.01], bts:[-38.62,-12.88], ssb:[-38.51,-12.97], hag:[4.31,52.08]
+  rcv:[-38.85,-12.55], arr:[-38.47,-13.01], bts:[-38.62,-12.88], ssb:[-38.51,-12.97], hag:[4.31,52.08], igr:[-44.23,-23.15], svc:[-46.38,-23.97]
 };
 const PT = {
   'Spain':'Espanha','Portugal':'Portugal','France':'França','Italy':'Itália','Germany':'Alemanha','Austria':'Áustria',
@@ -268,9 +273,54 @@ const SEAS = [
   {t:'MARE MEDITERRANEUM', ll:[18.2,34.2]}, {t:'MARE TYRRHENUM', ll:[11.4,39.6]}, {t:'MARE NIGRUM', ll:[34,43.4]},
   {t:'OCEANUS AETHIOPICUS', ll:[-16,2]}
 ];
+const PARTES = {pre:'Prelúdio', esp:'A consolidação da Espanha', nl:'A guerra com os Países Baixos', wic:'A criação da WIC', adi:'Adiante, fora do capítulo I'};
 const EUROPA = [[-11,33],[30,61]], IMPERIO = [[1.5,43.5],[23,56]], ELEITORES = [[3.5,47.8],[17.5,54.2]];
 const S = [
- { d:'1517 a 1600', anno:'MDXVII · MDC', t:'A Reforma divide a Europa', short:'A Reforma', box:EUROPA,
+ { pt:'pre', d:'Do século X a 1806', anno:'DCCCC · MDCCCVI', t:'O Sacro Império Romano-Germânico', short:'Sacrum Imperium', box:IMPERIO,
+   leg:[['hre','Território do Império'],['hre_l','Só em parte']],
+   f:{hre:['Germany','Austria','Czechia','Netherlands','Belgium','Luxembourg','Switzerland','Slovenia'], hre_l:['Italy','Poland','France']},
+   info:{
+     'Germany':['Coração do Império','Centenas de unidades: principados, ducados, bispados e cidades livres, cada uma com governo, moeda e exército próprios.'],
+     'Austria':['Áustria','Base dos Habsburgo. Viena é a capital da família. O Império em si não tinha capital fixa.'],
+     'Czechia':['Reino da Boêmia','Único reino dentro do Império. Seu rei é um dos sete eleitores. Passa aos Habsburgo em 1526.'],
+     'Netherlands':['Países Baixos','Parte do Império, herdada pelos Habsburgo via Borgonha. Rica em comércio e manufatura.'],
+     'Belgium':['Países Baixos','Parte do Império, herdada pelos Habsburgo via Borgonha. Rica em comércio e manufatura.'],
+     'Luxembourg':['Luxemburgo','Também parte da herança borgonhesa dos Habsburgo.'],
+     'Switzerland':['Confederação Suíça','Formalmente no Império, mas independente na prática desde 1499. Reconhecida em 1648.'],
+     'Italy':['Norte da Itália','Ducados como Milão e Saboia devem obediência formal ao imperador. O sul, Nápoles, não é do Império.'],
+     'France':['Leste da França atual','Alsácia, Lorena e Franche-Comté eram terras do Império na época.'],
+     'Poland':['Silésia e Pomerânia','Hoje polonesas, eram parte do Império.'],
+     'Slovenia':['Carníola','Terra hereditária dos Habsburgo.']
+   },
+   p:[{k:'fra',t:'Frankfurt',x:'Onde os eleitores escolhem o rei. A partir de 1562, também onde ele é coroado.'},
+      {k:'aac',t:'Aachen',x:'Túmulo de Carlos Magno. Coroação dos reis até 1531.',a:'end'},
+      {k:'vie',t:'Viena',x:'Sede da família Habsburgo. Fronteira com o Império Otomano, que cerca a cidade em 1529.',img:'maximiliano'}],
+   body:`<p>Sacro Império e Império Habsburgo não são a mesma coisa. Os nomes se confundem porque os dois se sobrepõem.</p>
+<p>O <b>Sacro Império Romano-Germânico</b> vem de Carlos Magno, coroado em 800, e de Oto I, em 962. O "Romano" é a pretensão de herdar Roma. Na prática era um mosaico de centenas de principados, ducados, bispados e cidades livres, com um imperador eleito por cima e sem capital fixa.</p>
+<p>Os <b>Habsburgo</b> são uma família, nascida de um castelo onde hoje é a Suíça. De 1438 em diante, quase sempre é um Habsburgo que vence a eleição para imperador. E a família cresceu por casamentos, não por guerras: Maximiliano I casou com Maria de Borgonha e ganhou os Países Baixos; o filho dele, Filipe, casou com Joana de Castela e ganhou a Espanha.</p>`,
+   q:'Se o imperador era eleito, por que a mesma família ganhou por quase quatro séculos?' },
+
+ { pt:'pre', d:'Regras de 1356', anno:'MCCCLVI', t:'A eleição do imperador', short:'Os sete eleitores', box:ELEITORES,
+   leg:[['cat','Eleitor católico','pin'],['pro','Eleitor protestante, c. 1560','pin'],['dot','Eleição e coroação','pin']],
+   f:{hre_l:['Germany','Austria','Czechia','Netherlands','Belgium','Luxembourg','Switzerland','Slovenia']},
+   info:{},
+   p:[{k:'mai',t:'Arcebispo de Mainz',lab:'Mainz',x:'Arquichanceler do Império. Convoca a eleição, recolhe os votos e vota por último, o que pode desempatar.',c:'cat',a:'end',dy:-15},
+      {k:'col',t:'Arcebispo de Colônia',lab:'Colônia',x:'Um dos três eleitores religiosos. Senhor de um território rico às margens do Reno.',c:'cat',dy:-14},
+      {k:'trv',t:'Arcebispo de Trier',lab:'Trier',x:'O terceiro arcebispo eleitor. Trier (Tréveris) é a cidade mais antiga da Alemanha, fundada pelos romanos.',c:'cat',a:'end',dy:4},
+      {k:'pra',t:'Rei da Boêmia',lab:'Boêmia',x:'O único rei entre os eleitores. A Bula de Ouro foi feita por Carlos IV, que era rei da Boêmia. De 1526 em diante esse voto é dos próprios Habsburgo.',c:'cat',img:'bula'},
+      {k:'hei',t:'Conde palatino do Reno',lab:'Palatinado',x:'Calvinista desde 1559. Em 1619 aceita a coroa da Boêmia revoltada e, em 1623, perde o voto para a Baviera.',c:'pro',dy:6},
+      {k:'wit',t:'Duque da Saxônia',lab:'Saxônia',x:'Frederico, o Sábio, protegeu Lutero. Voto luterano a partir de 1525.',c:'pro'},
+      {k:'ber',t:'Marquês de Brandemburgo',lab:'Brandemburgo',x:'Luterano desde 1539. Seus descendentes vão formar a Prússia.',c:'pro'},
+      {k:'fra',t:'Frankfurt: a eleição',lab:'Frankfurt',x:'Os eleitores se reúnem na igreja de São Bartolomeu e vence a maioria simples. O eleito é "Rei dos Romanos" e vira imperador com a coroação.',c:'dot',img:'eleicao',dy:-12},
+      {k:'aac',t:'Aachen: a coroação',lab:'Aachen',x:'Coroação junto ao trono de Carlos Magno até 1531. Depois, em Frankfurt.',c:'dot',a:'end',dy:6}],
+   body:`<p>As regras vêm da <b>Bula de Ouro</b>, de 1356, assinada pelo imperador Carlos IV. Valeram, com ajustes, até o fim do Império, em 1806.</p>
+<p><b>Quem votava:</b> sete príncipes-eleitores. Três arcebispos, de Mainz, Colônia e Trier, e quatro príncipes: o rei da Boêmia, o conde palatino do Reno, o duque da Saxônia e o marquês de Brandemburgo.</p>
+<p><b>Como:</b> a eleição era em Frankfurt. O arcebispo de Mainz convocava, recolhia os votos e votava por último. Vencia a maioria simples, quatro votos, e o eleitor podia votar em si mesmo. O eleito virava "Rei dos Romanos"; o título de imperador vinha com a coroação.</p>
+<p><b>Por que os Habsburgo ganhavam:</b> eram os mais ricos e protegiam o Império contra os turcos; desde 1526 tinham o voto da Boêmia; e votos se compravam. Em 1519, Carlos venceu Francisco I da França gastando mais de 800 mil florins com os eleitores, boa parte emprestada pelos banqueiros Fugger.</p>
+<p>A Reforma mexe no colégio: por volta de 1560, três dos sete eleitores eram protestantes.</p>`,
+   q:'O que significava para Carlos V ter comprado a eleição com dinheiro emprestado?' },
+
+ { pt:'pre', d:'1517 a 1600', anno:'MDXVII · MDC', t:'A Reforma divide a Europa', short:'A Reforma', box:EUROPA,
    leg:[['pro','Protestante'],['pro_l','Dividido'],['cat','Católico']],
    f:{pro:['Denmark','Norway','Sweden','Finland','United Kingdom','Estonia','Latvia','Netherlands'],
       pro_l:['Germany','Switzerland','Czechia','Hungary'],
@@ -306,51 +356,7 @@ const S = [
 <p>A Igreja responde com o Concílio de Trento e com os jesuítas, que também estarão no Brasil. E vêm as guerras: na França (1562–1598), nos Países Baixos (a partir de 1568) e a Guerra dos Trinta Anos (1618–1648).</p>`,
    q:'Por que discordar da religião do rei era, na época, um problema político e não só de fé?' },
 
- { d:'Do século X a 1806', anno:'DCCCC · MDCCCVI', t:'O Sacro Império Romano-Germânico', short:'Sacrum Imperium', box:IMPERIO,
-   leg:[['hre','Território do Império'],['hre_l','Só em parte']],
-   f:{hre:['Germany','Austria','Czechia','Netherlands','Belgium','Luxembourg','Switzerland','Slovenia'], hre_l:['Italy','Poland','France']},
-   info:{
-     'Germany':['Coração do Império','Centenas de unidades: principados, ducados, bispados e cidades livres, cada uma com governo, moeda e exército próprios.'],
-     'Austria':['Áustria','Base dos Habsburgo. Viena é a capital da família. O Império em si não tinha capital fixa.'],
-     'Czechia':['Reino da Boêmia','Único reino dentro do Império. Seu rei é um dos sete eleitores. Passa aos Habsburgo em 1526.'],
-     'Netherlands':['Países Baixos','Parte do Império, herdada pelos Habsburgo via Borgonha. Rica em comércio e manufatura.'],
-     'Belgium':['Países Baixos','Parte do Império, herdada pelos Habsburgo via Borgonha. Rica em comércio e manufatura.'],
-     'Luxembourg':['Luxemburgo','Também parte da herança borgonhesa dos Habsburgo.'],
-     'Switzerland':['Confederação Suíça','Formalmente no Império, mas independente na prática desde 1499. Reconhecida em 1648.'],
-     'Italy':['Norte da Itália','Ducados como Milão e Saboia devem obediência formal ao imperador. O sul, Nápoles, não é do Império.'],
-     'France':['Leste da França atual','Alsácia, Lorena e Franche-Comté eram terras do Império na época.'],
-     'Poland':['Silésia e Pomerânia','Hoje polonesas, eram parte do Império.'],
-     'Slovenia':['Carníola','Terra hereditária dos Habsburgo.']
-   },
-   p:[{k:'fra',t:'Frankfurt',x:'Onde os eleitores escolhem o rei. A partir de 1562, também onde ele é coroado.'},
-      {k:'aac',t:'Aachen',x:'Túmulo de Carlos Magno. Coroação dos reis até 1531.',a:'end'},
-      {k:'vie',t:'Viena',x:'Sede da família Habsburgo. Fronteira com o Império Otomano, que cerca a cidade em 1529.',img:'maximiliano'}],
-   body:`<p>Sacro Império e Império Habsburgo não são a mesma coisa. Os nomes se confundem porque os dois se sobrepõem.</p>
-<p>O <b>Sacro Império Romano-Germânico</b> vem de Carlos Magno, coroado em 800, e de Oto I, em 962. O "Romano" é a pretensão de herdar Roma. Na prática era um mosaico de centenas de principados, ducados, bispados e cidades livres, com um imperador eleito por cima e sem capital fixa.</p>
-<p>Os <b>Habsburgo</b> são uma família, nascida de um castelo onde hoje é a Suíça. De 1438 em diante, quase sempre é um Habsburgo que vence a eleição para imperador. E a família cresceu por casamentos, não por guerras: Maximiliano I casou com Maria de Borgonha e ganhou os Países Baixos; o filho dele, Filipe, casou com Joana de Castela e ganhou a Espanha.</p>`,
-   q:'Se o imperador era eleito, por que a mesma família ganhou por quase quatro séculos?' },
-
- { d:'Regras de 1356', anno:'MCCCLVI', t:'A eleição do imperador', short:'Os sete eleitores', box:ELEITORES,
-   leg:[['cat','Eleitor católico','pin'],['pro','Eleitor protestante, c. 1560','pin'],['dot','Eleição e coroação','pin']],
-   f:{hre_l:['Germany','Austria','Czechia','Netherlands','Belgium','Luxembourg','Switzerland','Slovenia']},
-   info:{},
-   p:[{k:'mai',t:'Arcebispo de Mainz',lab:'Mainz',x:'Arquichanceler do Império. Convoca a eleição, recolhe os votos e vota por último, o que pode desempatar.',c:'cat',a:'end',dy:-15},
-      {k:'col',t:'Arcebispo de Colônia',lab:'Colônia',x:'Um dos três eleitores religiosos. Senhor de um território rico às margens do Reno.',c:'cat',dy:-14},
-      {k:'trv',t:'Arcebispo de Trier',lab:'Trier',x:'O terceiro arcebispo eleitor. Trier (Tréveris) é a cidade mais antiga da Alemanha, fundada pelos romanos.',c:'cat',a:'end',dy:4},
-      {k:'pra',t:'Rei da Boêmia',lab:'Boêmia',x:'O único rei entre os eleitores. A Bula de Ouro foi feita por Carlos IV, que era rei da Boêmia. De 1526 em diante esse voto é dos próprios Habsburgo.',c:'cat',img:'bula'},
-      {k:'hei',t:'Conde palatino do Reno',lab:'Palatinado',x:'Calvinista desde 1559. Em 1619 aceita a coroa da Boêmia revoltada e, em 1623, perde o voto para a Baviera.',c:'pro',dy:6},
-      {k:'wit',t:'Duque da Saxônia',lab:'Saxônia',x:'Frederico, o Sábio, protegeu Lutero. Voto luterano a partir de 1525.',c:'pro'},
-      {k:'ber',t:'Marquês de Brandemburgo',lab:'Brandemburgo',x:'Luterano desde 1539. Seus descendentes vão formar a Prússia.',c:'pro'},
-      {k:'fra',t:'Frankfurt: a eleição',lab:'Frankfurt',x:'Os eleitores se reúnem na igreja de São Bartolomeu e vence a maioria simples. O eleito é "Rei dos Romanos" e vira imperador com a coroação.',c:'dot',img:'eleicao',dy:-12},
-      {k:'aac',t:'Aachen: a coroação',lab:'Aachen',x:'Coroação junto ao trono de Carlos Magno até 1531. Depois, em Frankfurt.',c:'dot',a:'end',dy:6}],
-   body:`<p>As regras vêm da <b>Bula de Ouro</b>, de 1356, assinada pelo imperador Carlos IV. Valeram, com ajustes, até o fim do Império, em 1806.</p>
-<p><b>Quem votava:</b> sete príncipes-eleitores. Três arcebispos, de Mainz, Colônia e Trier, e quatro príncipes: o rei da Boêmia, o conde palatino do Reno, o duque da Saxônia e o marquês de Brandemburgo.</p>
-<p><b>Como:</b> a eleição era em Frankfurt. O arcebispo de Mainz convocava, recolhia os votos e votava por último. Vencia a maioria simples, quatro votos, e o eleitor podia votar em si mesmo. O eleito virava "Rei dos Romanos"; o título de imperador vinha com a coroação.</p>
-<p><b>Por que os Habsburgo ganhavam:</b> eram os mais ricos e protegiam o Império contra os turcos; desde 1526 tinham o voto da Boêmia; e votos se compravam. Em 1519, Carlos venceu Francisco I da França gastando mais de 800 mil florins com os eleitores, boa parte emprestada pelos banqueiros Fugger.</p>
-<p>A Reforma mexe no colégio: por volta de 1560, três dos sete eleitores eram protestantes.</p>`,
-   q:'O que significava para Carlos V ter comprado a eleição com dinheiro emprestado?' },
-
- { d:'1519', anno:'MDXIX', t:'A herança de Carlos V', short:'Herança de Carlos V', box:EUROPA,
+ { pt:'pre', d:'1519', anno:'MDXIX', t:'A herança de Carlos V', short:'Herança de Carlos V', box:EUROPA,
    leg:[['esp','Terras de Carlos V'],['esp_l','Só em parte']],
    f:{esp:['Spain','Netherlands','Belgium','Luxembourg','Austria','Czechia','Slovenia'], esp_l:['Italy','Hungary','Croatia']},
    info:{
@@ -376,7 +382,7 @@ const S = [
 <p>Em 1516 vira rei da Espanha, como Carlos I. Em 1519 é eleito imperador, como Carlos V. Nenhum rei europeu tinha juntado tanto. Em 1526 a Boêmia e a Hungria passam ao irmão dele, Fernando.</p>`,
    q:'Quatro heranças diferentes, cada uma com suas leis e línguas: o que isso facilita e o que complica para governar?' },
 
- { d:'1520 a 1555', anno:'MDXX · MDLV', t:'As três frentes de Carlos V', short:'Três frentes', box:EUROPA,
+ { pt:'pre', d:'1520 a 1555', anno:'MDXX · MDLV', t:'As três frentes de Carlos V', short:'Três frentes', box:EUROPA,
    leg:[['esp','Terras de Carlos V'],['fra','França'],['oto','Império Otomano'],['pro_l','Príncipes protestantes']],
    f:{esp:['Spain','Netherlands','Belgium','Luxembourg','Austria','Slovenia'], esp_l:['Italy','Croatia','Czechia'], fra:['France'],
       oto:OTOMANO, oto_l:OTOMANO_PARTE.concat(['Hungary']), pro_l:['Germany']},
@@ -407,7 +413,7 @@ const S = [
 <p>Em 1555 a Paz de Augsburgo reconhece os luteranos, o contrário do que ele queria. Doente e cansado, Carlos abdica em Bruxelas, em outubro desse ano.</p>`,
    q:'Qual das três frentes mais impediu Carlos de vencer as outras duas?' },
 
- { d:'1556', anno:'MDLVI', t:'A herança se divide em dois ramos', short:'Os dois ramos', box:EUROPA,
+ { pt:'esp', d:'1556', anno:'MDLVI', t:'A herança se divide em dois ramos', short:'Os dois ramos', box:EUROPA,
    leg:[['esp','Filipe II, ramo espanhol'],['aus','Fernando I, ramo austríaco'],['oto','Império Otomano']],
    f:{esp:['Spain','Netherlands','Belgium','Luxembourg'], esp_l:['Italy'], aus:['Austria','Czechia','Slovenia'], aus_l:['Croatia','Slovakia'],
       oto:OTOMANO, oto_l:OTOMANO_PARTE.concat(['Hungary'])},
@@ -430,7 +436,24 @@ const S = [
 <p>Um ajuste: o Mediterrâneo era <b>disputado</b> com os otomanos, não controlado pela Espanha. A grande vitória cristã foi em Lepanto, em 1571, mas os turcos reconstruíram a frota em um ano. No fim o mar ficou dividido: o oeste com a Espanha, o leste com os otomanos. Vale conferir se Daróz fala do Mediterrâneo ocidental.</p>`,
    q:'Um império enorme, rico em prata e com inimigos em todo lado: isso faz de Filipe II forte ou vulnerável?' },
 
- { d:'1568', anno:'MDLXVIII', t:'A revolta e o duque de Alba', short:'Revolta, 1568', box:[[-10,36],[16,56]],
+ { pt:'esp', d:'1580', anno:'MDLXXX', t:'União Ibérica', short:'União Ibérica', box:EUROPA,
+   leg:[['esp','Reinos de Filipe II'],['aus','Ramo austríaco']],
+   f:{esp:['Spain','Portugal','Netherlands','Belgium','Luxembourg'], esp_l:['Italy'], aus:['Austria','Czechia','Slovenia'], aus_l:['Hungary','Croatia','Slovakia']},
+   info:{
+     'Portugal':['Portugal entra na coroa de Filipe II','D. Sebastião morre em 1578 sem filhos. O tio, o cardeal D. Henrique, morre em 1580. Filipe II, neto de D. Manuel, assume e promete manter as leis portuguesas.'],
+     'Spain':['Espanha','Agora com Portugal e todo o império português: Brasil, África e Ásia.'],
+     'Netherlands':['Países Baixos','Já em revolta desde 1568.'],
+     'Morocco':['Marrocos','Onde D. Sebastião morre, em 1578, numa cruzada contra o sultão.']
+   },
+   p:[{k:'lis',t:'Lisboa',x:'D. Sebastião, rei de Portugal desde criança, sem herdeiros.',img:'sebastiao',a:'end'},
+      {k:'alc',t:'Alcácer-Quibir, 1578',x:'D. Sebastião morre numa cruzada no Marrocos. O corpo nunca é identificado com certeza, e nasce o mito do "rei encoberto".'},
+      {k:'mad',t:'Madri',x:'Filipe II acrescenta Portugal aos seus reinos. União que dura até 1640.',img:'filipe'}],
+   body:`<p>Em 1578 o rei de Portugal, D. Sebastião, morre em Alcácer-Quibir, no Marrocos, sem filhos. O corpo nunca foi identificado com certeza, e daí nasce o sebastianismo, a espera pela volta do "rei encoberto". O tio, o cardeal D. Henrique, reina dois anos e morre em 1580.</p>
+<p>Filipe II, neto de D. Manuel pelo lado da mãe, reivindica o trono e entra com tropas. Em 1581, nas Cortes de Tomar, promete que Portugal manterá suas leis, sua moeda e seu governo. As duas coroas continuam separadas, mas com o mesmo rei, até 1640.</p>
+<p>Para o Brasil, a consequência é direta: a colônia portuguesa passa a ter como rei o maior inimigo dos holandeses.</p>`,
+   q:'Se D. Sebastião tivesse deixado um herdeiro, o Brasil teria sido invadido do mesmo jeito?' },
+
+ { pt:'nl', d:'1568', anno:'MDLXVIII', t:'A revolta e o duque de Alba', short:'Revolta, 1568', box:[[-10,36],[16,56]],
    leg:[['esp','Reinos de Filipe II'],['nl','Norte: as futuras Províncias Unidas'],['nl_l','Sul dos Países Baixos']],
    f:{esp:['Spain'], esp_l:['Italy'], nl:['Netherlands'], nl_l:['Belgium','Luxembourg']},
    info:{
@@ -448,24 +471,7 @@ const S = [
 <p><b>Acréscimo.</b> O nome vem das datas: de 1568 a 1648. Alba chegou a Bruxelas em 1567. Como era essa guerra de desgaste na prática fica em aberto.</p>`,
    q:'Em aberto: como era, na prática, a guerra de desgaste de Guilherme?' },
 
- { d:'1580', anno:'MDLXXX', t:'União Ibérica', short:'União Ibérica', box:EUROPA,
-   leg:[['esp','Reinos de Filipe II'],['aus','Ramo austríaco']],
-   f:{esp:['Spain','Portugal','Netherlands','Belgium','Luxembourg'], esp_l:['Italy'], aus:['Austria','Czechia','Slovenia'], aus_l:['Hungary','Croatia','Slovakia']},
-   info:{
-     'Portugal':['Portugal entra na coroa de Filipe II','D. Sebastião morre em 1578 sem filhos. O tio, o cardeal D. Henrique, morre em 1580. Filipe II, neto de D. Manuel, assume e promete manter as leis portuguesas.'],
-     'Spain':['Espanha','Agora com Portugal e todo o império português: Brasil, África e Ásia.'],
-     'Netherlands':['Países Baixos','Já em revolta desde 1568.'],
-     'Morocco':['Marrocos','Onde D. Sebastião morre, em 1578, numa cruzada contra o sultão.']
-   },
-   p:[{k:'lis',t:'Lisboa',x:'D. Sebastião, rei de Portugal desde criança, sem herdeiros.',img:'sebastiao',a:'end'},
-      {k:'alc',t:'Alcácer-Quibir, 1578',x:'D. Sebastião morre numa cruzada no Marrocos. O corpo nunca é identificado com certeza, e nasce o mito do "rei encoberto".'},
-      {k:'mad',t:'Madri',x:'Filipe II acrescenta Portugal aos seus reinos. União que dura até 1640.',img:'filipe'}],
-   body:`<p>Em 1578 o rei de Portugal, D. Sebastião, morre em Alcácer-Quibir, no Marrocos, sem filhos. O corpo nunca foi identificado com certeza, e daí nasce o sebastianismo, a espera pela volta do "rei encoberto". O tio, o cardeal D. Henrique, reina dois anos e morre em 1580.</p>
-<p>Filipe II, neto de D. Manuel pelo lado da mãe, reivindica o trono e entra com tropas. Em 1581, nas Cortes de Tomar, promete que Portugal manterá suas leis, sua moeda e seu governo. As duas coroas continuam separadas, mas com o mesmo rei, até 1640.</p>
-<p>Para o Brasil, a consequência é direta: a colônia portuguesa passa a ter como rei o maior inimigo dos holandeses.</p>`,
-   q:'Se D. Sebastião tivesse deixado um herdeiro, o Brasil teria sido invadido do mesmo jeito?' },
-
- { d:'1581', anno:'MDLXXXI', t:'Nascem as Províncias Unidas', short:'Províncias Unidas', box:[[-11,35.5],[18,56]],
+ { pt:'nl', d:'1581', anno:'MDLXXXI', t:'Nascem as Províncias Unidas', short:'Províncias Unidas', box:[[-11,35.5],[18,56]],
    leg:[['esp','Reinos de Filipe II'],['nl','Províncias Unidas, rebeldes']],
    f:{esp:['Spain','Portugal','Belgium','Luxembourg'], esp_l:['Italy'], nl:['Netherlands']},
    info:{
@@ -478,12 +484,12 @@ const S = [
       {k:'ams',t:'Amsterdã',x:'Recebe refugiados do sul e vira o centro do comércio europeu.'},
       {k:'bru',t:'Bruxelas',x:'Sede do governo espanhol nos Países Baixos do sul.',a:'end',dy:14},
       {k:'mad',t:'Madri',x:'Filipe II, agora inimigo declarado das Províncias Unidas.',img:'filipe'}],
-   body:`<p>Nos Países Baixos, Filipe II era visto como estrangeiro: espanhol, distante, cobrador de impostos e duro com os calvinistas. Desde 1568 os Países Baixos estão em revolta, liderados por Guilherme de Orange (prancha VII).</p>
+   body:`<p>Nos Países Baixos, Filipe II era visto como estrangeiro: espanhol, distante, cobrador de impostos e duro com os calvinistas. Desde 1568 os Países Baixos estão em revolta, liderados por Guilherme de Orange (prancha VIII).</p>
 <p>Em 1579 as províncias do norte se unem pela União de Utrecht, e em 1581 o Ato de Abjuração declara Filipe II deposto. Nascem as Províncias Unidas. O sul, reconquistado pela Espanha, fica católico, e muitos calvinistas e comerciantes fogem para o norte, sobretudo para Amsterdã.</p>
 <p>A guerra vai durar até 1648, com uma pausa: a Trégua dos Doze Anos, de 1609 a 1621. A Espanha fecha seus portos aos navios holandeses, que precisam buscar em outro lugar o comércio que perderam, inclusive o do açúcar.</p>`,
    q:'O que pesou mais na revolta holandesa: religião, impostos ou comércio?' },
 
- { d:'1580 a 1600', anno:'MDLXXX', t:'O açúcar passa pela Holanda', short:'A rota do açúcar', box:[[-44,-14],[24,58]],
+ { pt:'nl', d:'1580 a 1600', anno:'MDLXXX', t:'O açúcar passa pela Holanda', short:'A rota do açúcar', box:[[-44,-14],[24,58]],
    leg:[['esp','Coroa de Filipe II: produz'],['nl','Províncias Unidas: frete, refino, crédito'],['esp','Açúcar bruto, em navios portugueses','rota'],['nl','Açúcar em navios holandeses','rota']],
    f:{esp:['Spain','Portugal','Brazil','Belgium','Luxembourg'], esp_l:['Italy'], nl:['Netherlands']},
    info:{
@@ -507,7 +513,7 @@ const S = [
 <p><b>Nota do leitor.</b> Não mudou muito: o Brasil ainda é uma grande máquina de commodity. Caio Prado Júnior chamou isso de "sentido da colonização" (<i>Formação do Brasil Contemporâneo</i>, 1942): uma colônia organizada para abastecer o mercado de fora.</p>`,
    q:'Se os holandeses tivessem ficado com Pernambuco, teriam trazido o refino para cá?' },
 
- { d:'Por volta de 1600', anno:'MDC', t:'Quem produzia e quem refinava', short:'O mapa do açúcar', box:[[-75,-18],[38,58]],
+ { pt:'nl', com:true, d:'Por volta de 1600', anno:'MDC', t:'Quem produzia e quem refinava', short:'O mapa do açúcar', box:[[-75,-18],[38,58]],
    leg:[['esp','Maior fornecedor da Europa'],['cat_l','Produtores antigos ou menores'],['nl','Centros de refino'],['nl_l','Refino menor'],['esp','A produção muda para o oeste','rota'],['nl','O refino muda para o norte','rota']],
    f:{esp:['Brazil'], cat_l:['Cyprus','Egypt','São Tomé and Principe','Dominican Rep.','Haiti','Mexico'], nl:['Netherlands','Belgium'], nl_l:['Germany']},
    info:{
@@ -540,7 +546,7 @@ const S = [
 <p>Por volta de 1600, a cadeia europeia era quase uma linha só: Brasil, Lisboa, Amsterdã. Cortado o elo de Lisboa, os holandeses perdem a matéria-prima de uma indústria que tinha acabado de mudar para a casa deles.</p>`,
    q:'Se o refino tivesse ficado em Antuérpia, que voltou a ser espanhola, os holandeses teriam o mesmo interesse no Brasil?' },
 
- { d:'1585 a 1602', anno:'MDLXXXV', t:'Do embargo às colônias', short:'Embargo e colônias', box:[[-62,-38],[122,66]],
+ { pt:'nl', d:'1585 a 1602', anno:'MDLXXXV', t:'Do embargo às colônias', short:'Embargo e colônias', box:[[-62,-38],[122,66]],
    leg:[['esp','Coroa de Filipe II'],['nl','Províncias Unidas'],['nl_l','Onde os holandeses vão buscar comércio'],['nl','Viagens holandesas','rota']],
    f:{esp:['Spain','Portugal','Brazil','Belgium','Luxembourg'], nl:['Netherlands'], nl_l:['Indonesia','Ghana','Guyana','Suriname']},
    info:{
@@ -567,7 +573,53 @@ const S = [
 <p><b>Ligação minha.</b> Os holandeses viviam de transportar e refinar o açúcar dos portos portugueses. Fechados os portos, a saída era buscar o açúcar na fonte, e o Brasil agora era terra do rei inimigo.</p>`,
    q:'Fechar os portos parecia punir os holandeses. Por que acabou empurrando-os para o Brasil?' },
 
- { d:'1602 e 1621', anno:'MDCII', t:'As companhias: VOC e WIC', short:'VOC e WIC', box:[[-100,-45],[150,62]],
+ { pt:'nl', d:'1609 a 1621', anno:'MDCIX', t:'A Trégua dos Doze Anos', short:'A trégua', box:[[-45,-12],[24,58]],
+   leg:[['esp','Monarquia de Filipe III'],['nl','Províncias Unidas, tratadas como estados livres'],['nl','O açúcar volta pela via legal','rota']],
+   f:{esp:['Spain','Portugal','Belgium','Luxembourg','Brazil'], esp_l:['Italy'], nl:['Netherlands']},
+   info:{
+     'Netherlands':['Províncias Unidas','Acréscimo: durante a trégua, a Espanha aceita tratá-las como estados livres. É quase reconhecer a independência, sem dizer a palavra.'],
+     'Spain':['Espanha','Pelo livro: consegue aliviar as dívidas. Acréscimo: gasta menos com o Exército de Flandres e põe as contas em ordem. Uma pausa, não uma vitória.'],
+     'Portugal':['Portugal','Acréscimo: a amargura é sobretudo portuguesa. Paz na Europa, mas o império português continua perdendo posições para os holandeses na Ásia e na África.'],
+     'Belgium':['Países Baixos espanhóis','Acréscimo: governados pelos arquiduques Alberto e Isabel, que negociam a trégua pelo lado espanhol.'],
+     'Brazil':['Brasil','Pelo livro: a trégua vale para a Europa, e o Brasil volta a ficar exposto. Acréscimo: durante a trégua, o açúcar brasileiro segue para Amsterdã pela via legal, os portos portugueses.']
+   },
+   p:[{k:'ant',t:'Antuérpia, 1609',lab:'Antuérpia',x:'Acréscimo: a trégua é assinada aqui. A Espanha não consegue reabrir o Escalda, e Antuérpia continua sufocada.',img:'paz1614',a:'end',dy:8},
+      {k:'hag',t:'Haia',x:'Acréscimo: Oldenbarnevelt negociou a trégua e queria a paz; Maurício de Orange queria a guerra. A briga se mistura a uma disputa entre calvinistas, e Oldenbarnevelt é executado em 1619.',img:'oldenbarnevelt',dy:-8},
+      {k:'mad',t:'Madri',x:'Acréscimo: Filipe III e o duque de Lerma buscam a paz em todas as frentes: França (1598), Inglaterra (1604), holandeses (1609). A coroa tinha declarado falência em 1596 e em 1607.',img:'filipe3'},
+      {k:'lis',t:'Lisboa',x:'Acréscimo: o embargo cai, e os navios holandeses voltam aos portos portugueses, inclusive para o açúcar.',a:'end'},
+      {k:'mou',t:'Costa da Mina, 1612',lab:'Costa da Mina',x:'Acréscimo: além da linha não há paz. Os holandeses erguem o forte Nassau perto do castelo português de São Jorge da Mina.',a:'end'},
+      {k:'rec',t:'Pernambuco',x:'Acréscimo: o açúcar segue para Amsterdã pela via legal, passando por Lisboa.',a:'end'}],
+   r:[{c:'nl',pts:['rec',[-33.4,-7.6],[-27,9],[-15,30],'lis',[-10.6,43.6],[-5.8,48.6],[1.3,50.7],'ams']}],
+   body:`<p><b>Pelo livro.</b> Depois da morte de Filipe II vem uma trégua de 12 anos. Ela tinha uma cláusula amarga: o cessar-fogo valia para os conflitos dentro da Europa, e o Brasil voltava a ficar exposto. Foi mais benéfica para os holandeses que para a Espanha, embora a Espanha tenha conseguido aliviar as dívidas.</p>
+<p><b>Acréscimo: as datas.</b> Filipe II morre em 1598, mas a trégua só é assinada em 1609, em Antuérpia, já com Filipe III, e dura até 1621. Nesses onze anos, o governo de Filipe III, conduzido pelo duque de Lerma, busca a paz em todas as frentes: com a França em 1598, com a Inglaterra em 1604 e, por fim, com os holandeses. A coroa tinha declarado falência em 1596 e de novo em 1607.</p>
+<p><b>Acréscimo: a cláusula amarga.</b> O texto era ambíguo sobre o que acontecia fora da Europa, e cada lado leu do seu jeito. Na prática, não houve paz "além da linha": na Ásia e na África, os holandeses continuaram tomando posições dos portugueses durante toda a trégua. A amargura era sobretudo portuguesa: a Espanha tinha paz na Europa, e o império português continuava apanhando.</p>
+<p><b>Acréscimo: por que foi melhor para os holandeses.</b></p>
+<ul><li><b>Reconhecimento:</b> a Espanha aceitou tratar as Províncias Unidas como estados livres durante a trégua.</li>
+<li><b>Comércio:</b> o embargo caiu, os navios holandeses voltaram aos portos ibéricos, inclusive para o açúcar, e a VOC crescia na Ásia.</li>
+<li><b>A Espanha não levou o que pedia:</b> liberdade de culto para os católicos, a saída holandesa das Índias e a reabertura do Escalda.</li></ul>
+<p>A Espanha ganhou fôlego: gastou menos com o Exército de Flandres e pôs as contas em ordem. Uma pausa, não uma vitória.</p>
+<p><b>Ligação minha.</b> Durante a trégua, os holandeses lucraram com o açúcar brasileiro pela via legal. Em 1621 a trégua acaba, o embargo volta e, no mesmo ano, nasce a WIC. Em 1624 ela está em Salvador.</p>
+<p><b>Curiosidade.</b> A trégua rachou as Províncias Unidas: Oldenbarnevelt, que a negociou, queria a paz; Maurício de Orange queria a guerra. A disputa se misturou a uma briga religiosa entre calvinistas, e Oldenbarnevelt foi executado em 1619. Quando a trégua vence, manda o partido da guerra.</p>`,
+   q:'Se a trégua tivesse virado paz definitiva em 1621, a WIC teria sido criada mesmo assim?' },
+
+ { pt:'nl', d:'1614 a 1615', anno:'MDCXIV', t:'Spilbergen: perder no mar, resistir em terra', short:'Spilbergen, 1614', box:[[-47.6,-24.7],[-42.6,-22.3]],
+   leg:[['esp','Brasil, colônia portuguesa sob Filipe III'],['nl','Frota de Spilbergen (VOC), 1614 a 1615','rota']],
+   f:{esp:['Brazil']},
+   info:{
+     'Brazil':['Brasil','Pelo livro: a coroa espanhola não se importava muito com o Brasil. Acréscimo: no dia a dia, a defesa ficava com os poucos recursos locais.']
+   },
+   p:[{k:'igr',t:'Ilha Grande, dezembro de 1614',lab:'Ilha Grande',x:'Acréscimo: a frota de Joris van Spilbergen ancora aqui para se abastecer, mas não encontra comida fresca suficiente e segue para o sul.',img:'spilbergen'},
+      {k:'svc',t:'São Vicente e Santos, 1615',lab:'São Vicente',x:'Acréscimo: os holandeses saqueiam a vila de Santos, mas são repelidos pela população local. Depois seguem para o Estreito de Magalhães.',img:'svicente1615',a:'end'}],
+   r:[{c:'nl',pts:[[-42.75,-23.45],[-43.6,-23.35],'igr',[-44.6,-23.75],[-45.8,-24.2],'svc']},
+      {c:'nl',pts:['svc',[-46.6,-24.25],[-47.5,-24.65]]}],
+   body:`<p><b>Pelo livro.</b> A coroa espanhola não se importava muito com o Brasil. Diante dos navios holandeses, que dominavam o mar com facilidade, parte da população fugia; em terra, porém, resistia quase como guerrilha, até afugentar os invasores. O exemplo é Joris van Spilbergen, em 1614.</p>
+<p><b>Para conferir no livro.</b> Nas suas notas o caso aparece ligado à Bahia. As fontes que consultei põem os desembarques de Spilbergen mais ao sul: Ilha Grande, em dezembro de 1614, e São Vicente e Santos, no começo de 1615. Vale ver se Daróz cita a Bahia por outro episódio.</p>
+<p><b>Acréscimo: quem era Spilbergen.</b> Comandava uma frota da VOC, seis navios e cerca de 750 homens, que saiu em 1614 para chegar à Ásia pelo Estreito de Magalhães, com ordem de atacar possessões espanholas no caminho. Em plena trégua: é a paz que não valia "além da linha", da prancha anterior.</p>
+<p><b>Acréscimo: "não se importava" é meia verdade.</b> No dia a dia, sim: as prioridades de Madri eram Flandres, a Itália, o Mediterrâneo e a rota da prata, e o Brasil era assunto português, defendido com poucos recursos locais. A outra metade da resposta, o que a Espanha faz quando o Brasil é tomado de verdade, só aparece em 1624, e fica na parte "Adiante".</p>
+<p><b>Acréscimo: a lógica militar.</b> No mar, os holandeses eram superiores, com frota, artilharia e tropa treinada; o Brasil não tinha marinha, e fugir da costa preservava gente. Mas uma frota depende da terra para água, comida e lenha, e foi isso que levou Spilbergen a Ilha Grande e a São Vicente. Em terra a vantagem trocava de lado: os moradores conheciam o terreno e se moviam rápido, e bastava negar o abastecimento.</p>`,
+   q:'Contra uma frota que só queria água e comida, fugir e emboscar bastava. E contra uma frota que viesse para ficar?' },
+
+ { pt:'wic', d:'1602 e 1621', anno:'MDCII', t:'As companhias: VOC e WIC', short:'VOC e WIC', box:[[-100,-45],[150,62]],
    leg:[['nl','Províncias Unidas'],['oto_l','Monopólio da VOC'],['fra_l','Monopólio da WIC'],['oto','Rota da VOC','rota'],['fra','Rota da WIC','rota']],
    f:{nl:['Netherlands'], oto_l:['South Africa', 'Mozambique', 'Madagascar', 'Tanzania', 'Kenya', 'Somalia', 'Yemen', 'Oman', 'Iran', 'Pakistan', 'India', 'Sri Lanka', 'Bangladesh', 'Myanmar', 'Thailand', 'Cambodia', 'Vietnam', 'Laos', 'Malaysia', 'Indonesia', 'Philippines', 'China', 'Taiwan', 'Japan', 'Timor-Leste', 'Papua New Guinea', 'Australia'], fra_l:['Brazil', 'Argentina', 'Chile', 'Peru', 'Bolivia', 'Paraguay', 'Uruguay', 'Colombia', 'Venezuela', 'Ecuador', 'Guyana', 'Suriname', 'Mexico', 'Guatemala', 'Honduras', 'Nicaragua', 'Costa Rica', 'Panama', 'El Salvador', 'Belize', 'Cuba', 'Dominican Rep.', 'Haiti', 'Jamaica', 'Puerto Rico', 'Bahamas', 'Trinidad and Tobago', 'United States of America', 'Canada', 'Mauritania', 'Senegal', 'Gambia', 'Guinea-Bissau', 'Guinea', 'Sierra Leone', 'Liberia', "Côte d'Ivoire", 'Ghana', 'Togo', 'Benin', 'Nigeria', 'Cameroon', 'Eq. Guinea', 'Gabon', 'Congo', 'Dem. Rep. Congo', 'Angola', 'Namibia', 'São Tomé and Principe']},
    info:{
@@ -599,36 +651,7 @@ const S = [
 <p>Em uma frase: a VOC era uma empresa que fazia guerra quando precisava; a WIC era quase uma arma de guerra que fazia comércio quando podia. Por isso o ataque ao Brasil foi, ao mesmo tempo, negócio e guerra contra a Espanha. O modelo não era só holandês: os ingleses criaram a sua Companhia das Índias Orientais em 1600.</p>`,
    q:'Qual a vantagem para um Estado de fazer a guerra por meio de uma empresa, em vez do próprio exército? E qual o risco?' },
 
- { d:'1609 a 1621', anno:'MDCIX', t:'A Trégua dos Doze Anos', short:'A trégua', box:[[-45,-12],[24,58]],
-   leg:[['esp','Monarquia de Filipe III'],['nl','Províncias Unidas, tratadas como estados livres'],['nl','O açúcar volta pela via legal','rota']],
-   f:{esp:['Spain','Portugal','Belgium','Luxembourg','Brazil'], esp_l:['Italy'], nl:['Netherlands']},
-   info:{
-     'Netherlands':['Províncias Unidas','Acréscimo: durante a trégua, a Espanha aceita tratá-las como estados livres. É quase reconhecer a independência, sem dizer a palavra.'],
-     'Spain':['Espanha','Pelo livro: consegue aliviar as dívidas. Acréscimo: gasta menos com o Exército de Flandres e põe as contas em ordem. Uma pausa, não uma vitória.'],
-     'Portugal':['Portugal','Acréscimo: a amargura é sobretudo portuguesa. Paz na Europa, mas o império português continua perdendo posições para os holandeses na Ásia e na África.'],
-     'Belgium':['Países Baixos espanhóis','Acréscimo: governados pelos arquiduques Alberto e Isabel, que negociam a trégua pelo lado espanhol.'],
-     'Brazil':['Brasil','Pelo livro: a trégua vale para a Europa, e o Brasil volta a ficar exposto. Acréscimo: durante a trégua, o açúcar brasileiro segue para Amsterdã pela via legal, os portos portugueses.']
-   },
-   p:[{k:'ant',t:'Antuérpia, 1609',lab:'Antuérpia',x:'Acréscimo: a trégua é assinada aqui. A Espanha não consegue reabrir o Escalda, e Antuérpia continua sufocada.',img:'paz1614',a:'end',dy:8},
-      {k:'hag',t:'Haia',x:'Acréscimo: Oldenbarnevelt negociou a trégua e queria a paz; Maurício de Orange queria a guerra. A briga se mistura a uma disputa entre calvinistas, e Oldenbarnevelt é executado em 1619.',img:'oldenbarnevelt',dy:-8},
-      {k:'mad',t:'Madri',x:'Acréscimo: Filipe III e o duque de Lerma buscam a paz em todas as frentes: França (1598), Inglaterra (1604), holandeses (1609). A coroa tinha declarado falência em 1596 e em 1607.',img:'filipe3'},
-      {k:'lis',t:'Lisboa',x:'Acréscimo: o embargo cai, e os navios holandeses voltam aos portos portugueses, inclusive para o açúcar.',a:'end'},
-      {k:'mou',t:'Costa da Mina, 1612',lab:'Costa da Mina',x:'Acréscimo: além da linha não há paz. Os holandeses erguem o forte Nassau perto do castelo português de São Jorge da Mina.',a:'end'},
-      {k:'rec',t:'Pernambuco',x:'Acréscimo: o açúcar segue para Amsterdã pela via legal, passando por Lisboa.',a:'end'}],
-   r:[{c:'nl',pts:['rec',[-33.4,-7.6],[-27,9],[-15,30],'lis',[-10.6,43.6],[-5.8,48.6],[1.3,50.7],'ams']}],
-   body:`<p><b>Pelo livro.</b> Depois da morte de Filipe II vem uma trégua de 12 anos. Ela tinha uma cláusula amarga: o cessar-fogo valia para os conflitos dentro da Europa, e o Brasil voltava a ficar exposto. Foi mais benéfica para os holandeses que para a Espanha, embora a Espanha tenha conseguido aliviar as dívidas.</p>
-<p><b>Acréscimo: as datas.</b> Filipe II morre em 1598, mas a trégua só é assinada em 1609, em Antuérpia, já com Filipe III, e dura até 1621. Nesses onze anos, o governo de Filipe III, conduzido pelo duque de Lerma, busca a paz em todas as frentes: com a França em 1598, com a Inglaterra em 1604 e, por fim, com os holandeses. A coroa tinha declarado falência em 1596 e de novo em 1607.</p>
-<p><b>Acréscimo: a cláusula amarga.</b> O texto era ambíguo sobre o que acontecia fora da Europa, e cada lado leu do seu jeito. Na prática, não houve paz "além da linha": na Ásia e na África, os holandeses continuaram tomando posições dos portugueses durante toda a trégua. A amargura era sobretudo portuguesa: a Espanha tinha paz na Europa, e o império português continuava apanhando.</p>
-<p><b>Acréscimo: por que foi melhor para os holandeses.</b></p>
-<ul><li><b>Reconhecimento:</b> a Espanha aceitou tratar as Províncias Unidas como estados livres durante a trégua.</li>
-<li><b>Comércio:</b> o embargo caiu, os navios holandeses voltaram aos portos ibéricos, inclusive para o açúcar, e a VOC crescia na Ásia.</li>
-<li><b>A Espanha não levou o que pedia:</b> liberdade de culto para os católicos, a saída holandesa das Índias e a reabertura do Escalda.</li></ul>
-<p>A Espanha ganhou fôlego: gastou menos com o Exército de Flandres e pôs as contas em ordem. Uma pausa, não uma vitória.</p>
-<p><b>Ligação minha.</b> Durante a trégua, os holandeses lucraram com o açúcar brasileiro pela via legal. Em 1621 a trégua acaba, o embargo volta e, no mesmo ano, nasce a WIC. Em 1624 ela está em Salvador.</p>
-<p><b>Curiosidade.</b> A trégua rachou as Províncias Unidas: Oldenbarnevelt, que a negociou, queria a paz; Maurício de Orange queria a guerra. A disputa se misturou a uma briga religiosa entre calvinistas, e Oldenbarnevelt foi executado em 1619. Quando a trégua vence, manda o partido da guerra.</p>`,
-   q:'Se a trégua tivesse virado paz definitiva em 1621, a WIC teria sido criada mesmo assim?' },
-
- { d:'1621 em diante', anno:'MDCXXI', t:'Para onde isso leva', short:'Ao Brasil', box:[[-48,-16],[20,58]],
+ { pt:'adi', d:'1621 em diante', anno:'MDCXXI', t:'Para onde isso leva', short:'Ao Brasil', box:[[-48,-16],[20,58]],
    leg:[['esp','Coroa de Filipe IV'],['nl','Províncias Unidas']],
    f:{esp:['Spain','Portugal','Belgium','Luxembourg','Brazil'], esp_l:['Italy'], nl:['Netherlands']},
    info:{
@@ -645,11 +668,11 @@ const S = [
 <p>Os alvos vêm em seguida: Salvador, capital do Brasil, em 1624, retomada em 1625; e Pernambuco, em 1630, onde os holandeses ficam até 1654.</p>`,
    q:'Por que uma empresa, e não o governo holandês, vai fazer a guerra no Brasil?' },
 
- { d:'1624 a 1625', anno:'MDCXXIV', t:'A Bahia: perder no mar, resistir em terra', short:'Bahia, 1624', box:[[-39.5,-13.55],[-37.75,-12.15]],
+ { pt:'adi', d:'1624 a 1625', anno:'MDCXXIV', t:'A Bahia: a WIC chega ao Brasil', short:'Bahia, 1624', box:[[-39.5,-13.55],[-37.75,-12.15]],
    leg:[['esp','Brasil, colônia portuguesa sob Filipe IV'],['nl','Frota da WIC, maio de 1624','rota'],['esp','Jornada dos Vassalos, 1625','rota']],
    f:{esp:['Brazil']},
    info:{
-     'Brazil':['Bahia','Pelo livro: a coroa espanhola não se importava muito com o Brasil. Acréscimo: meia verdade. Pouca defesa antes do ataque, mas uma resposta enorme depois dele.']
+     'Brazil':['Bahia','Acréscimo: pouca defesa antes do ataque, mas uma resposta enorme depois dele.']
    },
    p:[{k:'ssb',t:'Salvador, maio de 1624',lab:'Salvador',x:'A frota da WIC toma a capital quase sem combate. O governador, Diogo de Mendonça Furtado, é preso e mandado para a Holanda. Boa parte dos moradores foge para o interior, e os holandeses ficam cercados dentro dos muros.',img:'ataque1624',a:'end'},
       {k:'arr',t:'A resistência',lab:'Resistência',x:'Acréscimo: num acampamento perto do Rio Vermelho, o bispo D. Marcos Teixeira organiza a resistência. Pequenos grupos, com aliados indígenas, fazem emboscadas; numa delas morre o comandante holandês, Johan van Dorth.',dy:14},
@@ -657,8 +680,8 @@ const S = [
       {k:'bts',t:'Baía de Todos os Santos, 1625',lab:'1625',x:'Acréscimo: a Jornada dos Vassalos, armada luso-espanhola de cerca de 50 navios e mais de 12 mil homens sob D. Fadrique de Toledo, cerca a cidade. Os holandeses se rendem entre o fim de abril e o começo de maio de 1625.',img:'bahia1625',c:'esp',a:'end',dy:-18}],
    r:[{c:'nl',pts:[[-37.85,-12.35],[-38.3,-12.75],'ssb']},
       {c:'esp',pts:[[-37.85,-13.45],[-38.45,-13.15],[-38.62,-12.95],'bts']}],
-   body:`<p><b>Pelo livro.</b> A coroa espanhola não se importava muito com o Brasil. Quando os navios holandeses, que dominavam o mar com facilidade, apareciam, parte da população fugia. Em terra, porém, a resistência era quase uma guerrilha, até afugentar os invasores. O exemplo é a Bahia.</p>
-<p><b>Acréscimo: "não se importava" é meia verdade.</b> No dia a dia, sim: as prioridades de Madri eram Flandres, a Itália, o Mediterrâneo e a rota da prata, e o Brasil era assunto português, defendido com poucos recursos locais. Salvador caiu quase sem combate. Mas na crise, não: em menos de um ano saiu a Jornada dos Vassalos, uma das maiores frotas a cruzar o Atlântico até então. E parte da queixa vinha dos próprios portugueses, que acusavam a Espanha de arrastá-los às guerras dela sem defender o império português, queixa que alimentou a separação de 1640.</p>
+   body:`<p><b>Fora do capítulo 1.</b> Esta prancha antecipa o que o livro ainda vai contar: a primeira grande ação da WIC no Brasil. Fica aqui para quando a leitura chegar a 1624. Continua a conversa da prancha de Spilbergen sobre perder no mar e resistir em terra.</p>
+<p><b>A outra metade do "não se importava".</b> Antes do ataque, pouca defesa: Salvador caiu quase sem combate. Mas na crise, a resposta foi enorme: em menos de um ano saiu a Jornada dos Vassalos, uma das maiores frotas a cruzar o Atlântico até então. E parte da queixa vinha dos próprios portugueses, que acusavam a Espanha de arrastá-los às guerras dela sem defender o império português, queixa que alimentou a separação de 1640.</p>
 <p><b>Acréscimo: a lógica militar.</b> No mar e no porto, os holandeses eram superiores, com frota, artilharia e tropa treinada; o Brasil não tinha marinha. Fugir da cidade preservava gente. Em terra a vantagem trocava de lado: os invasores eram poucos, muitos deles estrangeiros contratados, presos dentro da cidade e obrigados a sair para buscar água, comida e lenha. Os moradores conheciam o terreno e tinham aliados indígenas.</p>
 <ul><li><b>Maio de 1624:</b> a WIC toma Salvador; o governador é preso e os moradores fogem para o interior.</li>
 <li><b>Os meses seguintes:</b> o bispo D. Marcos Teixeira organiza a resistência; emboscadas mantêm os holandeses dentro dos muros, e o comandante Johan van Dorth morre numa delas.</li>
@@ -855,7 +878,7 @@ function fillText(){
   const s = S[i], n = i+1;
   document.title = `${ROM(n)}. ${s.t} · Atlas da Guerra do Açúcar`;
   d3.select('#title').text(s.t);
-  d3.select('#when').html(`${esc(s.d)}<span class="sep">·</span>Prancha ${ROM(n)}`);
+  d3.select('#when').html(`${esc(s.d)}<span class="sep">·</span>Prancha ${ROM(n)}${s.com ? '<span class="sep">·</span>Comentário' : ''}`);
   d3.select('#comment').html(s.body);
   d3.select('#ponder').style('display', s.q ? null : 'none');
   d3.select('#question').text(s.q || '');
@@ -867,7 +890,7 @@ function fillText(){
   d3.select('#c-title').text(s.short);
   d3.select('#c-anno').text('Anno ' + s.anno);
   d3.select('#rh-left').text(s.d);
-  d3.select('#rh-right').text('A Guerra do Açúcar · Cap. ' + (s.cap || 'I'));
+  d3.select('#rh-right').text(s.pt === 'adi' ? PARTES.adi : 'Cap. ' + (s.cap || 'I') + ' · ' + PARTES[s.pt]);
   d3.select('#fol-l').text(2*n);
   d3.select('#fol-r').text(2*n+1);
   d3.select('#index').selectAll('button').attr('aria-current', (d,k) => k === i ? 'true' : 'false');
@@ -886,9 +909,13 @@ function go(k, opts = {}){
   if (opts.scroll && innerWidth <= 900) document.querySelector('.book').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
-d3.select('#index').selectAll('li').data(S).join('li').append('button').attr('type','button')
-  .html((d,k) => `<span class="num">${ROM(k+1)}.</span><span class="ttl">${esc(d.t)} <i>${esc(d.d)}</i></span><span class="lead"></span><span class="fol">${2*(k+1)}</span>`)
-  .on('click', (ev,d) => { go(S.indexOf(d), {scroll:true}); document.querySelector('.book').scrollIntoView({behavior:'smooth', block:'start'}); });
+{ const ol = d3.select('#index');
+  S.forEach((d,k) => {
+    if (k === 0 || S[k-1].pt !== d.pt) ol.append('li').attr('class','part').text(PARTES[d.pt]);
+    ol.append('li').append('button').attr('type','button')
+      .html(`<span class="num">${ROM(k+1)}.</span><span class="ttl">${esc(d.t)} <i>${esc(d.d)}</i>${d.com ? ' <span class="tag">comentário</span>' : ''}</span><span class="lead"></span><span class="fol">${2*(k+1)}</span>`)
+      .on('click', () => { go(k, {scroll:true}); document.querySelector('.book').scrollIntoView({behavior:'smooth', block:'start'}); });
+  }); }
 d3.select('#prev').on('click', () => go(i-1));
 d3.select('#next').on('click', () => go(i+1));
 document.addEventListener('keydown', e => {
