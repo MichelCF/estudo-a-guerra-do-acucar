@@ -224,6 +224,8 @@ const IMG = {
   viena1529: W+'f/f6/Siegeofvienna1529.jpg/330px-Siegeofvienna1529.jpg',
   augsburgo: W+'e/e0/Druck_Augsburger_Reichsfrieden.jpg/330px-Druck_Augsburger_Reichsfrieden.jpg',
   acao: W+'e/ed/VOC_aandeel_9_september_1606.jpg/330px-VOC_aandeel_9_september_1606.jpg',
+  ataque1624: W+'0/01/Attack_on_San_Salvador_RMG_BHC0268.tiff/lossy-page1-330px-Attack_on_San_Salvador_RMG_BHC0268.tiff.jpg',
+  bahia1625: W+'8/81/La_recuperaci%C3%B3n_de_Bah%C3%ADa%2C_Ma%C3%ADno.jpg/330px-La_recuperaci%C3%B3n_de_Bah%C3%ADa%2C_Ma%C3%ADno.jpg',
   alba: W+'7/7e/Willem_Key_-_Don_Fernando_%C3%81lvarez_de_Toledo%2C_III_duque_de_Alba%2C_Fundaci%C3%B3n_Casa_de_Alba.jpg/330px-Willem_Key_-_Don_Fernando_%C3%81lvarez_de_Toledo%2C_III_duque_de_Alba%2C_Fundaci%C3%B3n_Casa_de_Alba.jpg'
 };
 const CRED = {
@@ -232,7 +234,7 @@ const CRED = {
   bula:'Selo de ouro da Bula de 1356', eleicao:'Codex Balduini, c. 1340: os sete eleitores escolhem Henrique VII',
   orange:'Adriaen Thomasz. Key, c. 1579', sebastiao:'Cristóvão de Morais, c. 1572', maximiliano:'Albrecht Dürer, 1519',
   joana:'Retrato flamengo, c. 1500', solimao:'Atribuído a Ticiano, c. 1530', francisco:'Jean Clouet, c. 1530',
-  lepanto:'Laureys a Castro, século XVII', viena1529:'Gravura do cerco de Viena, 1529', augsburgo:'Impressão do tratado de Augsburgo, 1555', alba:'Willem Key, c. 1568', acao:'Ação da VOC, 9 de setembro de 1606'
+  lepanto:'Laureys a Castro, século XVII', viena1529:'Gravura do cerco de Viena, 1529', augsburgo:'Impressão do tratado de Augsburgo, 1555', alba:'Willem Key, c. 1568', acao:'Ação da VOC, 9 de setembro de 1606', ataque1624:'Andries van Eertvelt, c. 1624: o ataque a Salvador', bahia1625:'Juan Bautista Maíno, 1635: A recuperação da Bahia'
 };
 const LL = {
   wit:[12.65,51.87], gen:[6.14,46.2], lon:[-0.13,51.5], rom:[12.5,41.9], tre:[11.12,46.07], vie:[16.37,48.21],
@@ -241,7 +243,8 @@ const LL = {
   lis:[-9.14,38.72], alc:[-5.9,35.0], ams:[4.9,52.37], del:[4.36,52.01], bru:[4.35,50.85], ssa:[-38.5,-12.97], rec:[-34.88,-8.05],
   pav:[9.16,45.19], moh:[18.68,45.99], tun:[10.18,36.81], aug:[10.9,48.37], ist:[28.98,41.01], lep:[21.2,38.25], par:[2.35,48.86], nor:[5.6,52.6],
   gda:[18.65,54.35], ban:[106.15,-6.02], mou:[-1.25,5.1], gui:[-58.3,6.8], cor:[-27,33],
-  mdr:[-16.9,32.65], stp:[6.6,0.3], sdo:[-69.9,18.5], ven:[12.34,45.44], ant:[4.4,51.22], cab:[18.47,-34.36], bat:[106.85,-6.2]
+  mdr:[-16.9,32.65], stp:[6.6,0.3], sdo:[-69.9,18.5], ven:[12.34,45.44], ant:[4.4,51.22], cab:[18.47,-34.36], bat:[106.85,-6.2],
+  rcv:[-38.85,-12.55], arr:[-38.47,-13.01], bts:[-38.62,-12.88], ssb:[-38.51,-12.97]
 };
 const PT = {
   'Spain':'Espanha','Portugal':'Portugal','France':'França','Italy':'Itália','Germany':'Alemanha','Austria':'Áustria',
@@ -608,7 +611,28 @@ const S = [
       {k:'lis',t:'Lisboa',x:'Sede do governo português, sob o rei espanhol até 1640.',a:'end'}],
    body:`<p>Esta prancha é só o horizonte: onde toda essa cadeia vai dar. Em 1621 a trégua termina e é fundada a Companhia das Índias Ocidentais (WIC), uma empresa privada com o direito de comerciar, fazer guerra e governar territórios no Atlântico.</p>
 <p>Os alvos vêm em seguida: Salvador, capital do Brasil, em 1624, retomada em 1625; e Pernambuco, em 1630, onde os holandeses ficam até 1654.</p>`,
-   q:'Por que uma empresa, e não o governo holandês, vai fazer a guerra no Brasil?' }
+   q:'Por que uma empresa, e não o governo holandês, vai fazer a guerra no Brasil?' },
+
+ { d:'1624 a 1625', anno:'MDCXXIV', t:'A Bahia: perder no mar, resistir em terra', short:'Bahia, 1624', box:[[-39.5,-13.55],[-37.75,-12.15]],
+   leg:[['esp','Brasil, colônia portuguesa sob Filipe IV'],['nl','Frota da WIC, maio de 1624','rota'],['esp','Jornada dos Vassalos, 1625','rota']],
+   f:{esp:['Brazil']},
+   info:{
+     'Brazil':['Bahia','Pelo livro: a coroa espanhola não se importava muito com o Brasil. Acréscimo: meia verdade. Pouca defesa antes do ataque, mas uma resposta enorme depois dele.']
+   },
+   p:[{k:'ssb',t:'Salvador, maio de 1624',lab:'Salvador',x:'A frota da WIC toma a capital quase sem combate. O governador, Diogo de Mendonça Furtado, é preso e mandado para a Holanda. Boa parte dos moradores foge para o interior, e os holandeses ficam cercados dentro dos muros.',img:'ataque1624',a:'end'},
+      {k:'arr',t:'A resistência',lab:'Resistência',x:'Acréscimo: num acampamento perto do Rio Vermelho, o bispo D. Marcos Teixeira organiza a resistência. Pequenos grupos, com aliados indígenas, fazem emboscadas; numa delas morre o comandante holandês, Johan van Dorth.',dy:14},
+      {k:'rcv',t:'Recôncavo',x:'Onde estão os engenhos. A guerrilha impede os holandeses de controlá-lo, e sem ele tomar o porto não dá açúcar.'},
+      {k:'bts',t:'Baía de Todos os Santos, 1625',lab:'1625',x:'Acréscimo: a Jornada dos Vassalos, armada luso-espanhola de cerca de 50 navios e mais de 12 mil homens sob D. Fadrique de Toledo, cerca a cidade. Os holandeses se rendem entre o fim de abril e o começo de maio de 1625.',img:'bahia1625',c:'esp',a:'end',dy:-18}],
+   r:[{c:'nl',pts:[[-37.85,-12.35],[-38.3,-12.75],'ssb']},
+      {c:'esp',pts:[[-37.85,-13.45],[-38.45,-13.15],[-38.62,-12.95],'bts']}],
+   body:`<p><b>Pelo livro.</b> A coroa espanhola não se importava muito com o Brasil. Quando os navios holandeses, que dominavam o mar com facilidade, apareciam, parte da população fugia. Em terra, porém, a resistência era quase uma guerrilha, até afugentar os invasores. O exemplo é a Bahia.</p>
+<p><b>Acréscimo: "não se importava" é meia verdade.</b> No dia a dia, sim: as prioridades de Madri eram Flandres, a Itália, o Mediterrâneo e a rota da prata, e o Brasil era assunto português, defendido com poucos recursos locais. Salvador caiu quase sem combate. Mas na crise, não: em menos de um ano saiu a Jornada dos Vassalos, uma das maiores frotas a cruzar o Atlântico até então. E parte da queixa vinha dos próprios portugueses, que acusavam a Espanha de arrastá-los às guerras dela sem defender o império português, queixa que alimentou a separação de 1640.</p>
+<p><b>Acréscimo: a lógica militar.</b> No mar e no porto, os holandeses eram superiores, com frota, artilharia e tropa treinada; o Brasil não tinha marinha. Fugir da cidade preservava gente. Em terra a vantagem trocava de lado: os invasores eram poucos, muitos deles estrangeiros contratados, presos dentro da cidade e obrigados a sair para buscar água, comida e lenha. Os moradores conheciam o terreno e tinham aliados indígenas.</p>
+<ul><li><b>Maio de 1624:</b> a WIC toma Salvador; o governador é preso e os moradores fogem para o interior.</li>
+<li><b>Os meses seguintes:</b> o bispo D. Marcos Teixeira organiza a resistência; emboscadas mantêm os holandeses dentro dos muros, e o comandante Johan van Dorth morre numa delas.</li>
+<li><b>Abril e maio de 1625:</b> a Jornada dos Vassalos cerca a cidade, e os holandeses se rendem.</li></ul>
+<p><b>Ligação minha.</b> A guerrilha impediu os holandeses de controlar o Recôncavo, onde estavam os engenhos. Tomar o porto sem os engenhos não dá açúcar, e para a WIC, que era negócio além de guerra, a ocupação virava prejuízo.</p>`,
+   q:'A guerrilha sozinha teria expulsado os holandeses de Salvador, ou só os manteve presos até a armada chegar?' }
 ];
 
 const ROM = n => [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce((s,[v,r]) => { while(n>=v){s+=r;n-=v} return s }, '');
@@ -631,6 +655,11 @@ const gRings = gMap.append('g'), gLand = gMap.append('g'), gBand = gMap.append('
 const gFrame = svg.append('g'), gRose = svg.append('g');
 const tip = document.getElementById('tip');
 let i = 0, feats = [], coastMesh = null, ready = false;
+// Contorno detalhado (escala 1:10m), carregado só para pranchas muito aproximadas.
+let hi = null, hiLoading = false; const hiMesh = {};
+const isDetail = s => s.box[1][0] - s.box[0][0] < 6;
+// Descarta polígonos com o sentido invertido (área maior que meio globo), que cobririam o mapa inteiro.
+const prepFeats = fs => fs.filter(d => d3.geoCentroid(d)[1] > -60 && d3.geoArea(d) < 2*Math.PI).map(d => (d.__b = d3.geoBounds(d), d));
 
 function fit(box){
   proj.fitExtent([[IN+6,IN+6],[VW-IN-6,VH-IN-6]], {type:'MultiPoint', coordinates:[box[0],[box[1][0],box[0][1]],box[1],[box[0][0],box[1][1]]]});
@@ -723,14 +752,29 @@ function paintMap(){
   const sea = css('sea'), land = css('land'), ink = css('ink');
   seaRect.attr('fill', sea);
   if (ready){
+    if (isDetail(s) && !hi && !hiLoading){
+      hiLoading = true;
+      d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-10m.json').then(w => {
+        hi = { w, feats: prepFeats(topojson.feature(w, w.objects.countries).features) };
+        if (isDetail(S[i])) paintMap();
+      }).catch(() => {});
+    }
+    const useHi = isDetail(s) && hi;
+    const [vL, vT] = proj.invert([0, 0]), [vR, vB] = proj.invert([VW, VH]);
+    const vis = (useHi ? hi.feats : feats).filter(d => { const [[l,b],[r,t]] = d.__b;
+      if (t < vB - 3 || b > vT + 3) return false;
+      return l > r ? (r >= vL - 3 || l <= vR + 3) : (r >= vL - 3 && l <= vR + 3); });
+    let mesh = coastMesh;
+    if (useHi){
+      if (!hiMesh[i]){ const ids = new Set(vis.map(d => d.id));
+        hiMesh[i] = topojson.mesh(hi.w, hi.w.objects.countries, (a, b) => a === b && ids.has(a.id)); }
+      mesh = hiMesh[i];
+    }
     const rings = [22,16,11,6.5];
     gRings.selectAll('path').data(rings.flatMap(w => [[w,'ink'],[w-1.1,'sea']])).join('path')
       .attr('class', d => d[1]==='ink' ? 'coast-ink' : 'coast-sea')
       .attr('stroke-width', d => d[0]).attr('stroke-opacity', d => d[1]==='ink' ? .22 : 1)
-      .attr('d', path(coastMesh));
-    const [vL, vT] = proj.invert([0, 0]), [vR, vB] = proj.invert([VW, VH]);
-    const vis = feats.filter(d => { const [[l,b],[r,t]] = d.__b;
-      return l > r || (r >= vL - 3 && l <= vR + 3 && t >= vB - 3 && b <= vT + 3); });
+      .attr('d', path(mesh));
     const wash = num('wash'), part = num('wash-part'), band = num('band'), bandPart = num('band-part');
     gLand.selectAll('path').data(vis).join('path').attr('class','land')
       .attr('d', path)
@@ -747,7 +791,7 @@ function paintMap(){
       .attr('stroke', d => { const k = keyOf(nameOf(d)); return k ? css(colorKey(k)) : 'none'; })
       .attr('stroke-width', d => { const k = keyOf(nameOf(d)); return k && k.endsWith('_l') ? 7 : 11; })
       .attr('stroke-opacity', d => { const k = keyOf(nameOf(d)); return k && k.endsWith('_l') ? bandPart : band; });
-    gCoast.selectAll('path').data([coastMesh]).join('path').attr('class','coastline').attr('d', path);
+    gCoast.selectAll('path').data([mesh]).join('path').attr('class','coastline').attr('d', path);
     gGrat.selectAll('path').data([d3.geoGraticule().step([5,5])()]).join('path').attr('class','grat').attr('d', path);
     const seas = SEAS.map(o => ({...o, xy: proj(o.ll)})).filter(o => o.xy[0] > IN+150 && o.xy[0] < VW-IN-150 && o.xy[1] > IN+40 && o.xy[1] < VH-IN-30
       && !(o.xy[0] < VW*0.5 && o.xy[1] < VH*0.32) && !(o.xy[0] > VW-IN-260 && o.xy[1] > VH-IN-190));
@@ -829,11 +873,7 @@ fillText(); paintMap();
 addEventListener('hashchange', () => go(fromHash(), {noHash:true}));
 
 d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json').then(w => {
-  feats = topojson.feature(w, w.objects.countries).features.filter(d => {
-    const [lon, lat] = d3.geoCentroid(d);
-    return lat > -60;
-  });
-  feats.forEach(d => { d.__b = d3.geoBounds(d); });
+  feats = prepFeats(topojson.feature(w, w.objects.countries).features);
   coastMesh = topojson.mesh(w, w.objects.countries, (a, b) => a === b);
   ready = true;
   paintMap();

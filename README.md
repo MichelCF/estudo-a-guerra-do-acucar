@@ -32,6 +32,7 @@ A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário �
 12. **Do embargo às colônias (1585 a 1602).** Portugal entra nas guerras da Espanha, vem o corso, Filipe II apreende navios, e os holandeses vão à África, à Ásia e à América do Sul.
 13. **As companhias: VOC e WIC (1602 e 1621).** Exército privado sob controle estatal: carta de privilégio, soberania delegada, soldados contratados, e a diferença entre as duas.
 14. **Para onde isso leva (1621 em diante).** Nasce a WIC, e vêm Salvador (1624) e Pernambuco (1630).
+15. **A Bahia: perder no mar, resistir em terra (1624 a 1625).** A WIC toma Salvador; a resistência em emboscadas segura os holandeses dentro dos muros até a Jornada dos Vassalos. Com o litoral em escala detalhada.
 
 ### Resumo
 
@@ -53,6 +54,8 @@ A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário �
 
 **As companhias.** Pelo livro: a companhia das Índias Orientais era um exército privado sob controle estatal; investimento privado, autorização do Estado, papel militar de proteger colônias e rotas. Acréscimos: a carta de privilégio (*octrooi*) dos Estados Gerais dava monopólio e poderes de Estado (fortes, governadores, soldados, tratados, justiça), uma soberania delegada; diretores e governantes eram muitas vezes as mesmas famílias. Ajuste: os soldados eram contratados um a um, mas boa parte era estrangeira, sobretudo alemães. VOC (1602, Ásia): empresa que fazia guerra quando precisava. WIC (1621, Atlântico): quase uma arma de guerra que fazia comércio quando podia, com o Estado na direção e no dinheiro.
 
+**A Bahia (1624 a 1625).** Pelo livro: a coroa espanhola não se importava muito com o Brasil; diante dos navios holandeses parte da população fugia, mas em terra resistia quase como guerrilha, e a Bahia é o exemplo. Acréscimos: "não se importava" é meia verdade (pouca defesa antes, resposta enorme depois, e parte da queixa vinha dos portugueses); no mar os holandeses eram superiores, em terra a vantagem trocava de lado; maio de 1624, Salvador cai e o governador é preso; o bispo D. Marcos Teixeira organiza a resistência e Johan van Dorth morre numa emboscada; em 1625 a Jornada dos Vassalos (cerca de 50 navios, mais de 12 mil homens, sob D. Fadrique de Toledo) retoma a cidade. Ligação minha: sem o Recôncavo e seus engenhos, tomar o porto não dava açúcar.
+
 **A cadeia até o Brasil:**
 1. Em 1556, os Países Baixos ficam com Filipe II.
 2. Em 1568, os holandeses calvinistas se revoltam.
@@ -72,10 +75,12 @@ A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário �
 3. Se os holandeses tivessem ficado com Pernambuco, teriam trazido o refino para cá?
 3. Se o refino tivesse ficado em Antuérpia, que voltou a ser espanhola, os holandeses teriam o mesmo interesse no Brasil?
 3. Qual a vantagem para um Estado de fazer a guerra por meio de uma empresa, em vez do próprio exército? E qual o risco?
+3. A guerrilha sozinha teria expulsado os holandeses de Salvador, ou só os manteve presos até a armada chegar?
 3. Fechar os portos parecia punir os holandeses. Por que acabou empurrando-os para o Brasil?
 4. Por que uma empresa privada, a WIC, e não o governo holandês, faz a guerra no Brasil?
 
 ## Créditos
 
 - Retratos: Wikimedia Commons, obras em domínio público.
-- Contornos dos países: Natural Earth, pelo pacote `world-atlas`. Usam fronteiras de hoje, como aproximação.
+- Contornos dos países: Natural Earth, pelo pacote `world-atlas`. Usam fronteiras de hoje, como aproximação. As pranchas muito aproximadas, como a da Bahia, carregam o contorno em escala 1:10m.
+- Pinturas: Andries van Eertvelt (c. 1624) e Juan Bautista Maíno (1635), Wikimedia Commons.
