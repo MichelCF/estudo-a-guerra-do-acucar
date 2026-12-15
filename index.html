@@ -215,7 +215,8 @@ const IMG = {
   francisco: W+'8/87/Fran%C3%A7ois_Ier_Louvre.jpg/330px-Fran%C3%A7ois_Ier_Louvre.jpg',
   lepanto: W+'3/3d/Laureys_a_Castro_-_The_Battle_of_Lepanto.jpeg/330px-Laureys_a_Castro_-_The_Battle_of_Lepanto.jpeg',
   viena1529: W+'f/f6/Siegeofvienna1529.jpg/330px-Siegeofvienna1529.jpg',
-  augsburgo: W+'e/e0/Druck_Augsburger_Reichsfrieden.jpg/330px-Druck_Augsburger_Reichsfrieden.jpg'
+  augsburgo: W+'e/e0/Druck_Augsburger_Reichsfrieden.jpg/330px-Druck_Augsburger_Reichsfrieden.jpg',
+  alba: W+'7/7e/Willem_Key_-_Don_Fernando_%C3%81lvarez_de_Toledo%2C_III_duque_de_Alba%2C_Fundaci%C3%B3n_Casa_de_Alba.jpg/330px-Willem_Key_-_Don_Fernando_%C3%81lvarez_de_Toledo%2C_III_duque_de_Alba%2C_Fundaci%C3%B3n_Casa_de_Alba.jpg'
 };
 const CRED = {
   lutero:'Lucas Cranach, o Velho, 1528', calvino:'Anônimo, século XVI', henrique:'Segundo Hans Holbein, o Jovem',
@@ -223,14 +224,14 @@ const CRED = {
   bula:'Selo de ouro da Bula de 1356', eleicao:'Codex Balduini, c. 1340: os sete eleitores escolhem Henrique VII',
   orange:'Adriaen Thomasz. Key, c. 1579', sebastiao:'Cristóvão de Morais, c. 1572', maximiliano:'Albrecht Dürer, 1519',
   joana:'Retrato flamengo, c. 1500', solimao:'Atribuído a Ticiano, c. 1530', francisco:'Jean Clouet, c. 1530',
-  lepanto:'Laureys a Castro, século XVII', viena1529:'Gravura do cerco de Viena, 1529', augsburgo:'Impressão do tratado de Augsburgo, 1555'
+  lepanto:'Laureys a Castro, século XVII', viena1529:'Gravura do cerco de Viena, 1529', augsburgo:'Impressão do tratado de Augsburgo, 1555', alba:'Willem Key, c. 1568'
 };
 const LL = {
   wit:[12.65,51.87], gen:[6.14,46.2], lon:[-0.13,51.5], rom:[12.5,41.9], tre:[11.12,46.07], vie:[16.37,48.21],
   fra:[8.68,50.11], aac:[6.08,50.78], mai:[8.27,50.0], col:[6.96,50.94], trv:[6.64,49.75], pra:[14.42,50.09],
   hei:[8.69,49.4], ber:[13.4,52.52], gan:[3.72,51.05], tor:[-5.0,41.5], mad:[-3.7,40.42], yus:[-5.74,40.1],
   lis:[-9.14,38.72], alc:[-5.9,35.0], ams:[4.9,52.37], del:[4.36,52.01], bru:[4.35,50.85], ssa:[-38.5,-12.97], rec:[-34.88,-8.05],
-  pav:[9.16,45.19], moh:[18.68,45.99], tun:[10.18,36.81], aug:[10.9,48.37], ist:[28.98,41.01], lep:[21.2,38.25], par:[2.35,48.86]
+  pav:[9.16,45.19], moh:[18.68,45.99], tun:[10.18,36.81], aug:[10.9,48.37], ist:[28.98,41.01], lep:[21.2,38.25], par:[2.35,48.86], nor:[5.6,52.6]
 };
 const PT = {
   'Spain':'Espanha','Portugal':'Portugal','France':'França','Italy':'Itália','Germany':'Alemanha','Austria':'Áustria',
@@ -413,6 +414,24 @@ const S = [
 <p>Um ajuste: o Mediterrâneo era <b>disputado</b> com os otomanos, não controlado pela Espanha. A grande vitória cristã foi em Lepanto, em 1571, mas os turcos reconstruíram a frota em um ano. No fim o mar ficou dividido: o oeste com a Espanha, o leste com os otomanos. Vale conferir se Daróz fala do Mediterrâneo ocidental.</p>`,
    q:'Um império enorme, rico em prata e com inimigos em todo lado: isso faz de Filipe II forte ou vulnerável?' },
 
+ { d:'1568', anno:'MDLXVIII', t:'A revolta e o duque de Alba', short:'Revolta, 1568', box:[[-10,36],[16,56]],
+   leg:[['esp','Reinos de Filipe II'],['nl','Norte: as futuras Províncias Unidas'],['nl_l','Sul dos Países Baixos']],
+   f:{esp:['Spain'], esp_l:['Italy'], nl:['Netherlands'], nl_l:['Belgium','Luxembourg']},
+   info:{
+     'Netherlands':['Províncias do norte','Protestantes, muitos deles calvinistas. Diferenças religiosas e econômicas com Filipe II levam à revolta. Daqui sairão as sete Províncias Unidas.'],
+     'Belgium':['Sul dos Países Baixos','Também de Filipe II. Em Bruxelas fica o governo espanhol, de onde o duque de Alba comanda.'],
+     'Luxembourg':['Luxemburgo','Também parte dos Países Baixos de Filipe II.'],
+     'Spain':['Espanha de Filipe II','Filipe é católico e não aceita os protestantes nos seus domínios. Responde à revolta com guerra.']
+   },
+   p:[{k:'mad',t:'Madri',x:'Filipe II, católico, decide esmagar a revolta.',img:'filipe'},
+      {k:'bru',t:'Bruxelas',x:'Fernando Álvarez de Toledo, duque de Alba, chega com o Exército de Flandres (1567). Aumenta os impostos e persegue os rebeldes.',img:'alba',a:'end',dy:14},
+      {k:'nor',t:'Províncias do norte',x:'Guilherme de Orange, o Taciturno, não ataca a Espanha onde ela é forte: procura os pontos fracos e liberta várias cidades.',img:'orange'}],
+   body:`<p><b>Pelo livro.</b> Filipe II é católico; as províncias do norte dos Países Baixos são protestantes, muitas calvinistas. Às diferenças religiosas se somam as econômicas, e daí nasce a revolta das províncias que formariam as sete Províncias Unidas.</p>
+<p>A Espanha responde com guerra. Manda o Exército de Flandres, sob o comando de Fernando Álvarez de Toledo, duque de Alba, que aumenta os impostos e persegue os rebeldes.</p>
+<p>Guilherme de Orange, o Taciturno, reage. Não ataca a Espanha onde ela é forte: procura os pontos fracos e liberta várias cidades. Assim começa a Guerra dos Oitenta Anos, uma guerra de desgaste.</p>
+<p><b>Acréscimo.</b> O nome vem das datas: de 1568 a 1648. Alba chegou a Bruxelas em 1567. Como era essa guerra de desgaste na prática fica em aberto.</p>`,
+   q:'Em aberto: como era, na prática, a guerra de desgaste de Guilherme?' },
+
  { d:'1580', anno:'MDLXXX', t:'União Ibérica', short:'União Ibérica', box:EUROPA,
    leg:[['esp','Reinos de Filipe II'],['aus','Ramo austríaco']],
    f:{esp:['Spain','Portugal','Netherlands','Belgium','Luxembourg'], esp_l:['Italy'], aus:['Austria','Czechia','Slovenia'], aus_l:['Hungary','Croatia','Slovakia']},
@@ -443,7 +462,7 @@ const S = [
       {k:'ams',t:'Amsterdã',x:'Recebe refugiados do sul e vira o centro do comércio europeu.'},
       {k:'bru',t:'Bruxelas',x:'Sede do governo espanhol nos Países Baixos do sul.',a:'end',dy:14},
       {k:'mad',t:'Madri',x:'Filipe II, agora inimigo declarado das Províncias Unidas.',img:'filipe'}],
-   body:`<p>Nos Países Baixos, Filipe II era visto como estrangeiro: espanhol, distante, cobrador de impostos e duro com os calvinistas. A revolta começa em 1568, liderada por Guilherme de Orange.</p>
+   body:`<p>Nos Países Baixos, Filipe II era visto como estrangeiro: espanhol, distante, cobrador de impostos e duro com os calvinistas. Desde 1568 os Países Baixos estão em revolta, liderados por Guilherme de Orange (prancha VII).</p>
 <p>Em 1579 as províncias do norte se unem pela União de Utrecht, e em 1581 o Ato de Abjuração declara Filipe II deposto. Nascem as Províncias Unidas. O sul, reconquistado pela Espanha, fica católico, e muitos calvinistas e comerciantes fogem para o norte, sobretudo para Amsterdã.</p>
 <p>A guerra vai durar até 1648, com uma pausa: a Trégua dos Doze Anos, de 1609 a 1621. A Espanha fecha seus portos aos navios holandeses, que precisam buscar em outro lugar o comércio que perderam, inclusive o do açúcar.</p>`,
    q:'O que pesou mais na revolta holandesa: religião, impostos ou comércio?' },

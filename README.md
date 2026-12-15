@@ -24,9 +24,10 @@ A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário �
 4. **A herança de Carlos V (1519).** Como os casamentos juntaram meia Europa num só rei.
 5. **As três frentes de Carlos V (1520 a 1555).** França, otomanos e príncipes protestantes, e como uma frente atrapalhava a outra.
 6. **A herança se divide em dois ramos (1556).** Filipe II, a prata da América e o Mediterrâneo disputado com os turcos.
-7. **União Ibérica (1580).** Portugal e o Brasil passam ao rei da Espanha.
-8. **Nascem as Províncias Unidas (1581).** Os holandeses renegam Filipe II.
-9. **Para onde isso leva (1621 em diante).** Nasce a WIC, e vêm Salvador (1624) e Pernambuco (1630).
+7. **A revolta e o duque de Alba (1568).** Filipe II reprime, Guilherme de Orange reage, começa a Guerra dos Oitenta Anos.
+8. **União Ibérica (1580).** Portugal e o Brasil passam ao rei da Espanha.
+9. **Nascem as Províncias Unidas (1581).** Os holandeses renegam Filipe II.
+10. **Para onde isso leva (1621 em diante).** Nasce a WIC, e vêm Salvador (1624) e Pernambuco (1630).
 
 ### Resumo
 
@@ -39,6 +40,8 @@ A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário �
 **As três frentes de Carlos V.** O homem mais poderoso da Europa, e por isso temido pelos vizinhos, lutou contra a França, contra os otomanos de Solimão e contra os príncipes protestantes. As frentes se cruzavam: a França católica se aliou aos turcos (1536), e a ameaça turca obrigava Carlos a depender dos príncipes alemães, inclusive dos protestantes. Depois da Paz de Augsburgo (1555), abdicou.
 
 **Filipe II.** Herdou a Espanha, a Itália espanhola, os Países Baixos e a América. A prata de Potosí (1545) pagava a frota e os exércitos. O Mediterrâneo era disputado com os otomanos, não controlado: depois de Lepanto (1571), o mar ficou dividido entre o oeste espanhol e o leste turco.
+
+**A revolta (1568).** Pelo livro: diferenças religiosas (Filipe II católico, o norte protestante e calvinista) e econômicas levam à revolta das províncias que formariam as Províncias Unidas. A Espanha manda o Exército de Flandres, sob o duque de Alba (Fernando Álvarez de Toledo), que aumenta os impostos e persegue os rebeldes. Guilherme de Orange, o Taciturno, evita a Espanha onde ela é forte, procura os pontos fracos e liberta várias cidades. Começa a Guerra dos Oitenta Anos (1568 a 1648), uma guerra de desgaste. Em aberto: como era essa guerra na prática.
 
 **A cadeia até o Brasil:**
 1. Em 1556, os Países Baixos ficam com Filipe II.
@@ -55,6 +58,7 @@ A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário �
 1. Um império enorme, rico em prata e com inimigos em todo lado: isso faz de Filipe II forte ou vulnerável?
 2. Se Portugal não tivesse perdido o rei em 1578, o Brasil teria sido invadido do mesmo jeito?
 3. O que pesou mais na revolta holandesa: religião, impostos ou comércio?
+3. Em aberto: como era, na prática, a guerra de desgaste de Guilherme?
 4. Por que uma empresa privada, a WIC, e não o governo holandês, faz a guerra no Brasil?
 
 ## Créditos
