@@ -224,6 +224,9 @@ const IMG = {
   viena1529: W+'f/f6/Siegeofvienna1529.jpg/330px-Siegeofvienna1529.jpg',
   augsburgo: W+'e/e0/Druck_Augsburger_Reichsfrieden.jpg/330px-Druck_Augsburger_Reichsfrieden.jpg',
   acao: W+'e/ed/VOC_aandeel_9_september_1606.jpg/330px-VOC_aandeel_9_september_1606.jpg',
+  oldenbarnevelt: W+'4/48/Johan_van_Oldenbarnevelt_%281547-1619%29%2C_by_workshop_of_Michiel_Jansz_van_Mierevelt.jpg/330px-Johan_van_Oldenbarnevelt_%281547-1619%29%2C_by_workshop_of_Michiel_Jansz_van_Mierevelt.jpg',
+  filipe3: W+'5/5f/Felipe_III_de_Espa%C3%B1a.jpg/330px-Felipe_III_de_Espa%C3%B1a.jpg',
+  paz1614: W+'f/f4/Abraham_janssens_peace_and_plenty.jpg/330px-Abraham_janssens_peace_and_plenty.jpg',
   ataque1624: W+'0/01/Attack_on_San_Salvador_RMG_BHC0268.tiff/lossy-page1-330px-Attack_on_San_Salvador_RMG_BHC0268.tiff.jpg',
   bahia1625: W+'8/81/La_recuperaci%C3%B3n_de_Bah%C3%ADa%2C_Ma%C3%ADno.jpg/330px-La_recuperaci%C3%B3n_de_Bah%C3%ADa%2C_Ma%C3%ADno.jpg',
   alba: W+'7/7e/Willem_Key_-_Don_Fernando_%C3%81lvarez_de_Toledo%2C_III_duque_de_Alba%2C_Fundaci%C3%B3n_Casa_de_Alba.jpg/330px-Willem_Key_-_Don_Fernando_%C3%81lvarez_de_Toledo%2C_III_duque_de_Alba%2C_Fundaci%C3%B3n_Casa_de_Alba.jpg'
@@ -234,7 +237,7 @@ const CRED = {
   bula:'Selo de ouro da Bula de 1356', eleicao:'Codex Balduini, c. 1340: os sete eleitores escolhem Henrique VII',
   orange:'Adriaen Thomasz. Key, c. 1579', sebastiao:'Cristóvão de Morais, c. 1572', maximiliano:'Albrecht Dürer, 1519',
   joana:'Retrato flamengo, c. 1500', solimao:'Atribuído a Ticiano, c. 1530', francisco:'Jean Clouet, c. 1530',
-  lepanto:'Laureys a Castro, século XVII', viena1529:'Gravura do cerco de Viena, 1529', augsburgo:'Impressão do tratado de Augsburgo, 1555', alba:'Willem Key, c. 1568', acao:'Ação da VOC, 9 de setembro de 1606', ataque1624:'Andries van Eertvelt, c. 1624: o ataque a Salvador', bahia1625:'Juan Bautista Maíno, 1635: A recuperação da Bahia'
+  lepanto:'Laureys a Castro, século XVII', viena1529:'Gravura do cerco de Viena, 1529', augsburgo:'Impressão do tratado de Augsburgo, 1555', alba:'Willem Key, c. 1568', acao:'Ação da VOC, 9 de setembro de 1606', oldenbarnevelt:'Ateliê de Michiel van Mierevelt', filipe3:'Andrés López Polanco, c. 1617', paz1614:'Abraham Janssens, 1614: a Paz e a Abundância amarram as flechas da guerra', ataque1624:'Andries van Eertvelt, c. 1624: o ataque a Salvador', bahia1625:'Juan Bautista Maíno, 1635: A recuperação da Bahia'
 };
 const LL = {
   wit:[12.65,51.87], gen:[6.14,46.2], lon:[-0.13,51.5], rom:[12.5,41.9], tre:[11.12,46.07], vie:[16.37,48.21],
@@ -244,7 +247,7 @@ const LL = {
   pav:[9.16,45.19], moh:[18.68,45.99], tun:[10.18,36.81], aug:[10.9,48.37], ist:[28.98,41.01], lep:[21.2,38.25], par:[2.35,48.86], nor:[5.6,52.6],
   gda:[18.65,54.35], ban:[106.15,-6.02], mou:[-1.25,5.1], gui:[-58.3,6.8], cor:[-27,33],
   mdr:[-16.9,32.65], stp:[6.6,0.3], sdo:[-69.9,18.5], ven:[12.34,45.44], ant:[4.4,51.22], cab:[18.47,-34.36], bat:[106.85,-6.2],
-  rcv:[-38.85,-12.55], arr:[-38.47,-13.01], bts:[-38.62,-12.88], ssb:[-38.51,-12.97]
+  rcv:[-38.85,-12.55], arr:[-38.47,-13.01], bts:[-38.62,-12.88], ssb:[-38.51,-12.97], hag:[4.31,52.08]
 };
 const PT = {
   'Spain':'Espanha','Portugal':'Portugal','France':'França','Italy':'Itália','Germany':'Alemanha','Austria':'Áustria',
@@ -595,6 +598,35 @@ const S = [
 </tbody></table>
 <p>Em uma frase: a VOC era uma empresa que fazia guerra quando precisava; a WIC era quase uma arma de guerra que fazia comércio quando podia. Por isso o ataque ao Brasil foi, ao mesmo tempo, negócio e guerra contra a Espanha. O modelo não era só holandês: os ingleses criaram a sua Companhia das Índias Orientais em 1600.</p>`,
    q:'Qual a vantagem para um Estado de fazer a guerra por meio de uma empresa, em vez do próprio exército? E qual o risco?' },
+
+ { d:'1609 a 1621', anno:'MDCIX', t:'A Trégua dos Doze Anos', short:'A trégua', box:[[-45,-12],[24,58]],
+   leg:[['esp','Monarquia de Filipe III'],['nl','Províncias Unidas, tratadas como estados livres'],['nl','O açúcar volta pela via legal','rota']],
+   f:{esp:['Spain','Portugal','Belgium','Luxembourg','Brazil'], esp_l:['Italy'], nl:['Netherlands']},
+   info:{
+     'Netherlands':['Províncias Unidas','Acréscimo: durante a trégua, a Espanha aceita tratá-las como estados livres. É quase reconhecer a independência, sem dizer a palavra.'],
+     'Spain':['Espanha','Pelo livro: consegue aliviar as dívidas. Acréscimo: gasta menos com o Exército de Flandres e põe as contas em ordem. Uma pausa, não uma vitória.'],
+     'Portugal':['Portugal','Acréscimo: a amargura é sobretudo portuguesa. Paz na Europa, mas o império português continua perdendo posições para os holandeses na Ásia e na África.'],
+     'Belgium':['Países Baixos espanhóis','Acréscimo: governados pelos arquiduques Alberto e Isabel, que negociam a trégua pelo lado espanhol.'],
+     'Brazil':['Brasil','Pelo livro: a trégua vale para a Europa, e o Brasil volta a ficar exposto. Acréscimo: durante a trégua, o açúcar brasileiro segue para Amsterdã pela via legal, os portos portugueses.']
+   },
+   p:[{k:'ant',t:'Antuérpia, 1609',lab:'Antuérpia',x:'Acréscimo: a trégua é assinada aqui. A Espanha não consegue reabrir o Escalda, e Antuérpia continua sufocada.',img:'paz1614',a:'end',dy:8},
+      {k:'hag',t:'Haia',x:'Acréscimo: Oldenbarnevelt negociou a trégua e queria a paz; Maurício de Orange queria a guerra. A briga se mistura a uma disputa entre calvinistas, e Oldenbarnevelt é executado em 1619.',img:'oldenbarnevelt',dy:-8},
+      {k:'mad',t:'Madri',x:'Acréscimo: Filipe III e o duque de Lerma buscam a paz em todas as frentes: França (1598), Inglaterra (1604), holandeses (1609). A coroa tinha declarado falência em 1596 e em 1607.',img:'filipe3'},
+      {k:'lis',t:'Lisboa',x:'Acréscimo: o embargo cai, e os navios holandeses voltam aos portos portugueses, inclusive para o açúcar.',a:'end'},
+      {k:'mou',t:'Costa da Mina, 1612',lab:'Costa da Mina',x:'Acréscimo: além da linha não há paz. Os holandeses erguem o forte Nassau perto do castelo português de São Jorge da Mina.',a:'end'},
+      {k:'rec',t:'Pernambuco',x:'Acréscimo: o açúcar segue para Amsterdã pela via legal, passando por Lisboa.',a:'end'}],
+   r:[{c:'nl',pts:['rec',[-33.4,-7.6],[-27,9],[-15,30],'lis',[-10.6,43.6],[-5.8,48.6],[1.3,50.7],'ams']}],
+   body:`<p><b>Pelo livro.</b> Depois da morte de Filipe II vem uma trégua de 12 anos. Ela tinha uma cláusula amarga: o cessar-fogo valia para os conflitos dentro da Europa, e o Brasil voltava a ficar exposto. Foi mais benéfica para os holandeses que para a Espanha, embora a Espanha tenha conseguido aliviar as dívidas.</p>
+<p><b>Acréscimo: as datas.</b> Filipe II morre em 1598, mas a trégua só é assinada em 1609, em Antuérpia, já com Filipe III, e dura até 1621. Nesses onze anos, o governo de Filipe III, conduzido pelo duque de Lerma, busca a paz em todas as frentes: com a França em 1598, com a Inglaterra em 1604 e, por fim, com os holandeses. A coroa tinha declarado falência em 1596 e de novo em 1607.</p>
+<p><b>Acréscimo: a cláusula amarga.</b> O texto era ambíguo sobre o que acontecia fora da Europa, e cada lado leu do seu jeito. Na prática, não houve paz "além da linha": na Ásia e na África, os holandeses continuaram tomando posições dos portugueses durante toda a trégua. A amargura era sobretudo portuguesa: a Espanha tinha paz na Europa, e o império português continuava apanhando.</p>
+<p><b>Acréscimo: por que foi melhor para os holandeses.</b></p>
+<ul><li><b>Reconhecimento:</b> a Espanha aceitou tratar as Províncias Unidas como estados livres durante a trégua.</li>
+<li><b>Comércio:</b> o embargo caiu, os navios holandeses voltaram aos portos ibéricos, inclusive para o açúcar, e a VOC crescia na Ásia.</li>
+<li><b>A Espanha não levou o que pedia:</b> liberdade de culto para os católicos, a saída holandesa das Índias e a reabertura do Escalda.</li></ul>
+<p>A Espanha ganhou fôlego: gastou menos com o Exército de Flandres e pôs as contas em ordem. Uma pausa, não uma vitória.</p>
+<p><b>Ligação minha.</b> Durante a trégua, os holandeses lucraram com o açúcar brasileiro pela via legal. Em 1621 a trégua acaba, o embargo volta e, no mesmo ano, nasce a WIC. Em 1624 ela está em Salvador.</p>
+<p><b>Curiosidade.</b> A trégua rachou as Províncias Unidas: Oldenbarnevelt, que a negociou, queria a paz; Maurício de Orange queria a guerra. A disputa se misturou a uma briga religiosa entre calvinistas, e Oldenbarnevelt foi executado em 1619. Quando a trégua vence, manda o partido da guerra.</p>`,
+   q:'Se a trégua tivesse virado paz definitiva em 1621, a WIC teria sido criada mesmo assim?' },
 
  { d:'1621 em diante', anno:'MDCXXI', t:'Para onde isso leva', short:'Ao Brasil', box:[[-48,-16],[20,58]],
    leg:[['esp','Coroa de Filipe IV'],['nl','Províncias Unidas']],
