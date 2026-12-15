@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Guerra do Açúcar · Capítulo 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fffdf8; --ink:#1f1c17; --ink2:#5b554b; --ink3:#8a8478; --line:#e3ddd0;
+  --sea:#e6eef3; --land:#e2ddd1; --edge:#fffdf8;
+  --esp:#c4532b; --aus:#6a5fc9; --pro:#16876a; --mix:#5fbf9f; --cat:#d99a2b; --hre:#d99a2b; --nl:#16876a; --dot:#1f1c17;
+  --serif:"Source Serif 4", Georgia, serif; --sans:"Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15140f; --card:#1d1b16; --ink:#efe9dc; --ink2:#bdb5a6; --ink3:#857e71; --line:#2f2c25;
+    --sea:#1a2026; --land:#34312a; --edge:#1d1b16;
+    --esp:#e07049; --aus:#9488ee; --pro:#2fb38e; --mix:#2f7f68; --cat:#e0a843; --hre:#e0a843; --nl:#2fb38e; --dot:#efe9dc;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15140f; --card:#1d1b16; --ink:#efe9dc; --ink2:#bdb5a6; --ink3:#857e71; --line:#2f2c25;
+  --sea:#1a2026; --land:#34312a; --edge:#1d1b16;
+  --esp:#e07049; --aus:#9488ee; --pro:#2fb38e; --mix:#2f7f68; --cat:#e0a843; --hre:#e0a843; --nl:#2fb38e; --dot:#efe9dc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 16px 64px}
+header .kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 8px}
+header p{color:var(--ink2);margin:0;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.mapcard{margin-top:28px;padding:18px}
+.bar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.date{font-size:13px;color:var(--ink3)}
+.title{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2}
+.nav{display:flex;gap:8px}
+button{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{background:var(--bg)}
+button:focus-visible{outline:2px solid var(--aus);outline-offset:2px}
+.steps{display:flex;gap:6px;margin:14px 0 10px;flex-wrap:wrap}
+.steps button{padding:4px 10px;font-size:12px;color:var(--ink2)}
+.steps button[aria-current="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink2);margin:0 0 10px;min-height:20px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.legend i.round{border-radius:50%}
+#map{position:relative;border-radius:10px;overflow:hidden;background:var(--sea);border:1px solid var(--line)}
+#map svg{display:block;width:100%;height:auto}
+#map path.land{cursor:default;transition:opacity .2s}
+#map path.land.has-info{cursor:help}
+#map path.land:hover{opacity:.82}
+.pt{cursor:help}
+.pt text{font-size:12px;font-family:var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.pt .halo{fill:transparent}
+.tip{position:absolute;pointer-events:none;max-width:290px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.14);font-size:13px;line-height:1.5;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;z-index:5}
+.tip.on{opacity:1;transform:none}
+.tip .row{display:flex;gap:10px;align-items:flex-start}
+.tip img{width:74px;height:92px;object-fit:cover;object-position:top;border-radius:6px;flex:none;background:var(--land)}
+.tip b{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+.tip .cred{display:block;font-size:11px;color:var(--ink3);margin-top:4px}
+.cap{font-family:var(--serif);font-size:18px;line-height:1.6;margin:14px 2px 4px;max-width:70ch}
+.hint{font-size:12px;color:var(--ink3);margin:6px 2px 0}
+.notes{margin-top:40px;display:grid;gap:20px}
+.notes section{padding:22px 24px}
+.notes h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 8px}
+.notes h3{font-size:15px;font-weight:600;margin:16px 0 4px}
+.notes p,.notes li{color:var(--ink);max-width:72ch}
+.notes ul,.notes ol{padding-left:20px;margin:6px 0}
+.notes .q li{margin-bottom:6px}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.chain div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5}
+.chain div b{display:block;font-size:12px;color:var(--ink3);font-weight:500}
+footer{margin-top:36px;font-size:12px;color:var(--ink3)}
+@media (max-width:640px){ .notes section{padding:18px 16px} .title{font-size:20px} .cap{font-size:16px} }
+@media (prefers-reduced-motion: reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Estudo · A Guerra do Açúcar, de Carlos Daróz</p>
+    <h1>Capítulo 1: a Europa que vai invadir o Brasil</h1>
+    <p>Mapa por etapas, de 1517 a 1621. Passe o mouse sobre os países e os pontos para ver os resumos. No celular, toque.</p>
+  </header>
+
+  <div class="card mapcard">
+    <div class="bar">
+      <div><div class="date" id="date"></div><div class="title" id="title"></div></div>
+      <div class="nav">
+        <button id="prev" aria-label="Etapa anterior">← Anterior</button>
+        <button id="next" aria-label="Próxima etapa">Próxima →</button>
+      </div>
+    </div>
+    <div class="steps" id="steps"></div>
+    <div class="legend" id="legend"></div>
+    <div id="map"><div class="tip" id="tip" role="tooltip"></div></div>
+    <p class="cap" id="cap"></p>
+    <p class="hint">Fronteiras de hoje usadas como aproximação. Cor clara significa que só uma parte do país atual entra naquela categoria.</p>
+  </div>
+
+  <div class="notes">
+    <section class="card">
+      <h2>1. A Reforma Protestante</h2>
+      <p>Daróz abre dizendo que os séculos XVI e XVII foram o auge das monarquias absolutistas e um tempo de conflitos religiosos intensos. As duas coisas andam juntas: a religião do rei era a religião do reino, e discordar da fé virava desobedecer ao rei.</p>
+      <h3>Como começou</h3>
+      <p>Em 1517, o monge Martinho Lutero divulga em Wittenberg, no Sacro Império, as 95 teses contra a venda de indulgências pela Igreja. A partir daí surgem três correntes principais:</p>
+      <ul>
+        <li><b>Luteranismo:</b> forte no norte do Sacro Império e na Escandinávia.</li>
+        <li><b>Calvinismo:</b> começa com João Calvino em Genebra. É o que se espalha pelos Países Baixos, e por isso importa para o livro.</li>
+        <li><b>Anglicanismo:</b> Henrique VIII rompe com o papa em 1534.</li>
+      </ul>
+      <h3>As guerras</h3>
+      <p>Guerras de religião na França (1562–1598), revolta dos Países Baixos (a partir de 1568) e Guerra dos Trinta Anos (1618–1648). A Igreja responde com o Concílio de Trento (1545–1563) e com os jesuítas, que estarão no Brasil.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Sacro Império não é o mesmo que Império Habsburgo</h2>
+      <p>São duas coisas diferentes que se sobrepõem.</p>
+      <ul>
+        <li><b>O Sacro Império Romano-Germânico</b> começa com Carlos Magno (coroado em 800) e Oto I (962). O "Romano" é a pretensão de herdar Roma. Na prática, é um mosaico de centenas de principados germânicos, com um imperador eleito por cima.</li>
+        <li><b>Os Habsburgo</b> são uma família, nascida de um castelo onde hoje é a Suíça. De 1438 em diante, quase sempre é um Habsburgo que vence a eleição para imperador. Por isso os nomes se confundem.</li>
+      </ul>
+      <h3>Casamentos, não guerras</h3>
+      <p>Maximiliano I casa com Maria de Borgonha e ganha os Países Baixos. O filho dele, Filipe, casa com Joana de Castela e ganha a Espanha. O neto, Carlos V, junta tudo isso e mais a América.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Como funcionava a eleição do imperador</h2>
+      <p>As regras foram fixadas pela <b>Bula de Ouro</b>, de 1356, assinada pelo imperador Carlos IV. Valeram, com ajustes, até o fim do Império em 1806.</p>
+      <h3>Quem votava: sete príncipes-eleitores</h3>
+      <ul>
+        <li><b>Três arcebispos:</b> Mainz, Colônia e Trier (Tréveris).</li>
+        <li><b>Quatro príncipes leigos:</b> o rei da Boêmia, o conde palatino do Reno, o duque da Saxônia e o marquês de Brandemburgo.</li>
+      </ul>
+      <h3>Como era o voto</h3>
+      <ul>
+        <li>A eleição acontecia em Frankfurt. O arcebispo de Mainz convocava os eleitores, recolhia os votos e votava por último.</li>
+        <li>Vencia a <b>maioria simples</b>: quatro votos bastavam. O eleitor podia votar em si mesmo.</li>
+        <li>O eleito virava "Rei dos Romanos". O título de imperador vinha com a coroação. Carlos V foi o último coroado pelo papa, em Bolonha, em 1530.</li>
+      </ul>
+      <h3>Por que os Habsburgo quase sempre ganhavam</h3>
+      <ul>
+        <li>Eram a família mais rica e com mais terras, e isso protegia o Império contra os turcos.</li>
+        <li>Desde 1526, o rei da Boêmia era um Habsburgo, então a família tinha um dos sete votos.</li>
+        <li>Votos se compravam. Em 1519, Carlos disputou com Francisco I da França e venceu gastando mais de 800 mil florins em presentes aos eleitores, boa parte emprestada pelos banqueiros Fugger, de Augsburgo.</li>
+      </ul>
+      <h3>A Reforma muda o colégio eleitoral</h3>
+      <p>Por volta de 1560, três dos sete eleitores eram protestantes: Saxônia, Brandemburgo e o Palatinado. Na Guerra dos Trinta Anos, o conde palatino perde o voto para a Baviera católica (1623). Em 1648 o Palatinado ganha um oitavo voto, e mais tarde vem um nono, de Hanôver.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. A cadeia que leva ao Brasil</h2>
+      <div class="chain">
+        <div><b>1556</b>Na divisão da herança de Carlos V, os Países Baixos ficam com o ramo espanhol, de Filipe II.</div>
+        <div><b>1568</b>Os holandeses, muitos calvinistas, se revoltam contra um rei católico, estrangeiro e cobrador de impostos.</div>
+        <div><b>1580</b>Filipe II vira também rei de Portugal: começa a União Ibérica.</div>
+        <div><b>1581</b>As Províncias Unidas renegam Filipe II. O Brasil agora é território do inimigo.</div>
+        <div><b>1621</b>Acaba a Trégua dos Doze Anos e nasce a Companhia das Índias Ocidentais (WIC).</div>
+        <div><b>1624 e 1630</b>Ataques a Salvador e a Pernambuco.</div>
+      </div>
+    </section>
+
+    <section class="card q">
+      <h2>Perguntas para pensar</h2>
+      <ol>
+        <li>Por que um conflito religioso na Europa do norte acaba chegando aos engenhos de Pernambuco?</li>
+        <li>Se Portugal não tivesse perdido o rei em 1578, o Brasil teria sido invadido do mesmo jeito?</li>
+        <li>O que pesou mais na revolta holandesa: religião, impostos ou comércio?</li>
+        <li>Por que uma empresa privada, a WIC, e não o governo holandês, vai fazer a guerra no Brasil?</li>
+      </ol>
+    </section>
+  </div>
+
+  <footer>
+    Retratos: Wikimedia Commons, obras em domínio público. Mapa: Natural Earth, via world-atlas. Notas de estudo, não substituem a leitura do livro.
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+const W = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
+const IMG = {
+  lutero: W+'9/90/Lucas_Cranach_d.%C3%84._-_Martin_Luther%2C_1528_%28Veste_Coburg%29.jpg/330px-Lucas_Cranach_d.%C3%84._-_Martin_Luther%2C_1528_%28Veste_Coburg%29.jpg',
+  calvino: W+'5/58/John_Calvin_Museum_Catharijneconvent_RMCC_s84_cropped.png/330px-John_Calvin_Museum_Catharijneconvent_RMCC_s84_cropped.png',
+  henrique: W+'f/f9/After_Hans_Holbein_the_Younger_-_Portrait_of_Henry_VIII_-_Google_Art_Project.jpg/330px-After_Hans_Holbein_the_Younger_-_Portrait_of_Henry_VIII_-_Google_Art_Project.jpg',
+  carlos: W+'6/6f/Portrait_of_Charles_V%2C_Holy_Roman_Emperor%2C_seated_%281500%E2%80%931558%29%2C_formerly_attributed_to_Titian_%28Alte_Pinakothek%2C_Munich%29.jpg/330px-Portrait_of_Charles_V%2C_Holy_Roman_Emperor%2C_seated_%281500%E2%80%931558%29%2C_formerly_attributed_to_Titian_%28Alte_Pinakothek%2C_Munich%29.jpg',
+  filipe: W+'2/2d/Portrait_of_Philip_II_of_Spain_by_Sofonisba_Anguissola_-_002b.jpg/330px-Portrait_of_Philip_II_of_Spain_by_Sofonisba_Anguissola_-_002b.jpg',
+  fernando: W+'2/2f/Hans_Bocksberger_der_Aeltere_001%28cropped%29.jpg/330px-Hans_Bocksberger_der_Aeltere_001%28cropped%29.jpg',
+  bula: W+'4/41/Goldene_Bulle_Nahaufnahme.jpg/330px-Goldene_Bulle_Nahaufnahme.jpg',
+  eleicao: W+'5/51/Balduineum_Wahl_Heinrich_VII.jpg/330px-Balduineum_Wahl_Heinrich_VII.jpg',
+  orange: W+'f/fa/William_I%2C_Prince_of_Orange_by_Adriaen_Thomasz._Key_Rijksmuseum_Amsterdam_SK-A-3148.jpg/330px-William_I%2C_Prince_of_Orange_by_Adriaen_Thomasz._Key_Rijksmuseum_Amsterdam_SK-A-3148.jpg',
+  sebastiao: W+'c/cb/Sebasti%C3%A3o_de_Portugal%2C_c._1571-1574_-_Crist%C3%B3v%C3%A3o_de_Morais_%28Google_Art_Project%29.jpg/330px-Sebasti%C3%A3o_de_Portugal%2C_c._1571-1574_-_Crist%C3%B3v%C3%A3o_de_Morais_%28Google_Art_Project%29.jpg',
+  maximiliano: W+'3/35/Albrecht_D%C3%BCrer_-_Portrait_of_Maximilian_I_-_Google_Art_Project.jpg/330px-Albrecht_D%C3%BCrer_-_Portrait_of_Maximilian_I_-_Google_Art_Project.jpg',
+  joana: W+'3/33/Johanna_I_van_Castili%C3%AB.JPG/330px-Johanna_I_van_Castili%C3%AB.JPG'
+};
+const CRED = {
+  lutero:'Lucas Cranach, o Velho, 1528', calvino:'Anônimo, séc. XVI', henrique:'Segundo Hans Holbein, o Jovem',
+  carlos:'Retrato atribuído antes a Ticiano, 1548', filipe:'Sofonisba Anguissola, 1573', fernando:'Hans Bocksberger, o Velho',
+  bula:'Selo de ouro da Bula de 1356', eleicao:'Codex Balduini, c. 1340: sete eleitores escolhem Henrique VII',
+  orange:'Adriaen Thomasz. Key, c. 1579', sebastiao:'Cristóvão de Morais, c. 1572', maximiliano:'Albrecht Dürer, 1519',
+  joana:'Retrato flamengo, c. 1500'
+};
+const LL = {
+  wit:[12.65,51.87], gen:[6.14,46.2], lon:[-0.13,51.5], rom:[12.5,41.9], tre:[11.12,46.07], vie:[16.37,48.21],
+  fra:[8.68,50.11], aac:[6.08,50.78], mai:[8.27,50.0], col:[6.96,50.94], trv:[6.64,49.75], pra:[14.42,50.09],
+  hei:[8.69,49.4], ber:[13.4,52.52], gan:[3.72,51.05], tor:[-5.0,41.5], mad:[-3.7,40.42], yus:[-5.74,40.1],
+  lis:[-9.14,38.72], alc:[-5.9,35.0], ams:[4.9,52.37], del:[4.36,52.01], bru:[4.35,50.85], ssa:[-38.5,-12.97], rec:[-34.88,-8.05]
+};
+const PT = {
+  'Spain':'Espanha','Portugal':'Portugal','France':'França','Italy':'Itália','Germany':'Alemanha','Austria':'Áustria',
+  'Netherlands':'Países Baixos','Belgium':'Bélgica','Luxembourg':'Luxemburgo','Switzerland':'Suíça','United Kingdom':'Reino Unido',
+  'Ireland':'Irlanda','Denmark':'Dinamarca','Norway':'Noruega','Sweden':'Suécia','Finland':'Finlândia','Poland':'Polônia',
+  'Czechia':'Tchéquia','Slovakia':'Eslováquia','Hungary':'Hungria','Slovenia':'Eslovênia','Croatia':'Croácia','Morocco':'Marrocos',
+  'Algeria':'Argélia','Brazil':'Brasil','Russia':'Rússia','Ukraine':'Ucrânia','Belarus':'Belarus','Lithuania':'Lituânia',
+  'Latvia':'Letônia','Estonia':'Estônia','Romania':'Romênia','Serbia':'Sérvia','Greece':'Grécia','Turkey':'Turquia',
+  'Bosnia and Herz.':'Bósnia','Albania':'Albânia','Bulgaria':'Bulgária','Tunisia':'Tunísia'
+};
+const ALIAS = {'Czech Rep.':'Czechia'};
+
+const EUROPA = [[-11,34.5],[27,61]], IMPERIO = [[1.5,43.5],[23,56]], ELEITORES = [[3.5,47.8],[17.5,54.2]];
+const S = [
+ { d:'1517 a 1600', t:'A Reforma divide a Europa', box:EUROPA,
+   leg:[['pro','Protestante'],['mix','Dividido'],['cat','Católico']],
+   f:{pro:['Denmark','Norway','Sweden','Finland','United Kingdom','Estonia','Latvia','Netherlands'],
+      mix:['Germany','Switzerland','Czechia','Hungary'],
+      cat:['Spain','Portugal','Italy','Ireland','Belgium','Austria','Poland','Luxembourg','Slovenia','Croatia','Lithuania','Slovakia','France']},
+   info:{
+     'Germany':['Sacro Império (hoje Alemanha)','Berço da Reforma. Norte luterano, sul católico. A Paz de Augsburgo (1555) deixa cada príncipe escolher a religião do seu território.'],
+     'Netherlands':['Países Baixos do norte','O calvinismo se espalha entre comerciantes e artesãos das cidades. Religião e impostos vão alimentar a revolta contra Filipe II.'],
+     'Belgium':['Países Baixos do sul','Também tinha calvinistas, mas foi reconquistado pela Espanha e ficou católico.'],
+     'United Kingdom':['Inglaterra e Escócia','Henrique VIII rompe com o papa em 1534. A Escócia adota o calvinismo em 1560. A Inglaterra vira grande rival da Espanha.'],
+     'France':['França','Reino católico com uma minoria calvinista forte, os huguenotes. Guerras de religião de 1562 a 1598, até o Édito de Nantes.'],
+     'Spain':['Espanha','Defensora do catolicismo. A Inquisição barra o protestantismo. Isso pesa na guerra contra os holandeses calvinistas.'],
+     'Portugal':['Portugal','Católico. A Inquisição portuguesa é criada em 1536 e também atua no Brasil.'],
+     'Italy':['Itália','Sede do papa. Daqui sai a reação católica: o Concílio de Trento (1545–1563) e a força dos jesuítas.'],
+     'Switzerland':['Confederação Suíça','Zuínglio em Zurique e Calvino em Genebra. Cantões divididos entre católicos e reformados.'],
+     'Denmark':['Dinamarca e Noruega','Os reis adotam o luteranismo na década de 1530 e tomam os bens da Igreja.'],
+     'Norway':['Dinamarca e Noruega','Os reis adotam o luteranismo na década de 1530 e tomam os bens da Igreja.'],
+     'Sweden':['Suécia','Gustavo Vasa adota o luteranismo a partir de 1527. A Suécia será potência protestante na Guerra dos Trinta Anos.'],
+     'Czechia':['Boêmia','Tradição de dissidência desde Jan Hus, no século XV. Em 1618 a revolta de Praga abre a Guerra dos Trinta Anos.'],
+     'Austria':['Áustria','Terra dos Habsburgo, defensores do catolicismo. Parte da nobreza vira protestante e depois é forçada a voltar.'],
+     'Poland':['Polônia-Lituânia','Tolerância religiosa incomum para a época, mas segue majoritariamente católica.'],
+     'Ireland':['Irlanda','Continua católica, sob domínio inglês protestante. Fonte de conflito por séculos.']
+   },
+   p:[{k:'wit',t:'Wittenberg, 1517',x:'Martinho Lutero publica as 95 teses contra a venda de indulgências. Começa a Reforma.',img:'lutero'},
+      {k:'gen',t:'Genebra, 1541',x:'João Calvino organiza a cidade segundo suas ideias. O calvinismo vai chegar aos Países Baixos.',img:'calvino',a:'end'},
+      {k:'lon',t:'Londres, 1534',x:'Henrique VIII rompe com o papa e se torna chefe da Igreja da Inglaterra.',img:'henrique',a:'end'},
+      {k:'rom',t:'Roma',x:'Sede do papa e centro da reação católica.'},
+      {k:'tre',t:'Trento, 1545–1563',x:'Concílio que reorganiza a Igreja Católica e responde aos protestantes.'}],
+   c:'A Reforma nasce em Wittenberg, dentro do Sacro Império. Depois vem a guerra religiosa: na França, nos Países Baixos e, a partir de 1618, a Guerra dos Trinta Anos.' },
+
+ { d:'Do século X a 1806', t:'O Sacro Império Romano-Germânico', box:IMPERIO,
+   leg:[['hre','Território do Império'],['hre_l','Só em parte']],
+   f:{hre:['Germany','Austria','Czechia','Netherlands','Belgium','Luxembourg','Switzerland','Slovenia'], hre_l:['Italy','Poland','France']},
+   info:{
+     'Germany':['Coração do Império','Centenas de unidades: principados, ducados, bispados e cidades livres, cada uma com governo, moeda e exército próprios.'],
+     'Austria':['Áustria','Base dos Habsburgo. Viena é a capital da família. O Império em si não tinha capital fixa.'],
+     'Czechia':['Reino da Boêmia','Único reino dentro do Império. Seu rei é um dos sete eleitores. Passa aos Habsburgo em 1526.'],
+     'Netherlands':['Países Baixos','Parte do Império, herdada pelos Habsburgo via Borgonha. Rica em comércio e manufatura.'],
+     'Belgium':['Países Baixos','Parte do Império, herdada pelos Habsburgo via Borgonha. Rica em comércio e manufatura.'],
+     'Luxembourg':['Luxemburgo','Também parte da herança borgonhesa dos Habsburgo.'],
+     'Switzerland':['Confederação Suíça','Formalmente no Império, mas independente na prática desde 1499. Reconhecida em 1648.'],
+     'Italy':['Norte da Itália','Ducados como Milão e Saboia devem obediência formal ao imperador. O sul, Nápoles, não é do Império.'],
+     'France':['Leste da França atual','Alsácia, Lorena e Franche-Comté eram terras do Império na época.'],
+     'Poland':['Silésia e Pomerânia','Hoje polonesas, eram parte do Império.'],
+     'Slovenia':['Carníola','Terra hereditária dos Habsburgo.']
+   },
+   p:[{k:'fra',t:'Frankfurt',x:'Onde os eleitores escolhem o rei. A partir de 1562, também onde ele é coroado.'},
+      {k:'aac',t:'Aachen',x:'Túmulo de Carlos Magno. Coroação dos reis até 1531.',a:'end'},
+      {k:'vie',t:'Viena',x:'Sede da família Habsburgo e da Áustria. Fronteira com o Império Otomano, que cerca a cidade em 1529.',img:'maximiliano'}],
+   c:'Não é um país, e sim um mosaico de centenas de principados com um imperador por cima. Sete príncipes elegem o imperador. De 1438 em diante, o escolhido é quase sempre um Habsburgo.' },
+
+ { d:'Regras de 1356', t:'A eleição do imperador', box:ELEITORES,
+   leg:[['cat','Eleitor católico','round'],['pro','Eleitor protestante (c. 1560)','round'],['dot','Eleição e coroação','round']],
+   f:{hre_l:['Germany','Austria','Czechia','Netherlands','Belgium','Luxembourg','Switzerland','Slovenia']},
+   info:{},
+   p:[{k:'mai',t:'Arcebispo de Mainz',x:'Arquichanceler do Império. Convoca a eleição, recolhe os votos e vota por último, o que pode desempatar.',c:'cat',a:'end',dy:-13},
+      {k:'col',t:'Arcebispo de Colônia',x:'Um dos três eleitores religiosos. Senhor de um território rico às margens do Reno.',c:'cat'},
+      {k:'trv',t:'Arcebispo de Trier',x:'O terceiro arcebispo eleitor. Trier (Tréveris) é a cidade mais antiga da Alemanha, fundada pelos romanos.',c:'cat',a:'end'},
+      {k:'pra',t:'Rei da Boêmia',x:'O único rei entre os eleitores. A Bula de Ouro foi feita por Carlos IV, que era rei da Boêmia. De 1526 em diante esse voto é dos próprios Habsburgo.',c:'cat',img:'bula'},
+      {k:'hei',t:'Conde palatino do Reno',x:'Calvinista desde 1559. Em 1619 aceita a coroa da Boêmia revoltada e, em 1623, perde o voto para a Baviera.',c:'pro'},
+      {k:'wit',t:'Duque da Saxônia',x:'Frederico, o Sábio, protegeu Lutero. Voto luterano a partir de 1525.',c:'pro'},
+      {k:'ber',t:'Marquês de Brandemburgo',x:'Luterano desde 1539. Seus descendentes vão formar a Prússia.',c:'pro'},
+      {k:'fra',t:'Frankfurt: a eleição',x:'Os eleitores se reúnem na igreja de São Bartolomeu e vence a maioria simples. O eleito é "Rei dos Romanos" e vira imperador com a coroação.',c:'dot',img:'eleicao',dy:-8},
+      {k:'aac',t:'Aachen: a coroação',x:'Coroação junto ao trono de Carlos Magno até 1531. Depois, em Frankfurt.',c:'dot',a:'end',dy:-6}],
+   c:'A Bula de Ouro (1356) fixou as regras: sete eleitores, três arcebispos e quatro príncipes, votam em Frankfurt e vence a maioria. Em 1519, Carlos venceu Francisco I da França com mais de 800 mil florins em presentes, boa parte emprestada pelos banqueiros Fugger.' },
+
+ { d:'1519', t:'A herança de Carlos V', box:EUROPA,
+   leg:[['esp','Terras de Carlos V'],['esp_l','Só em parte']],
+   f:{esp:['Spain','Netherlands','Belgium','Luxembourg','Austria','Czechia','Slovenia'], esp_l:['Italy','Hungary','Croatia']},
+   info:{
+     'Spain':['Espanha: herança da mãe, Joana','Castela e Aragão, com a América. Carlos é rei aqui como Carlos I desde 1516.'],
+     'Netherlands':['Países Baixos: herança da avó, Maria de Borgonha','Carlos nasceu em Gante e cresceu aqui. A região mais rica e urbanizada do norte da Europa.'],
+     'Belgium':['Países Baixos: herança da avó, Maria de Borgonha','Carlos nasceu em Gante e cresceu aqui. A região mais rica e urbanizada do norte da Europa.'],
+     'Luxembourg':['Luxemburgo','Parte da herança borgonhesa.'],
+     'Austria':['Áustria: herança do avô, Maximiliano','O núcleo antigo das terras dos Habsburgo.'],
+     'Slovenia':['Terras austríacas','Herança do avô, Maximiliano.'],
+     'Czechia':['Boêmia','Passa à família em 1526, com o irmão Fernando, depois que o rei Luís II morre lutando contra os turcos em Mohács.'],
+     'Hungary':['Hungria','Também chega em 1526, mas a maior parte está ocupada pelos otomanos.'],
+     'Croatia':['Croácia','Entra com a Hungria em 1526.'],
+     'Italy':['Sul da Itália e Milão','Nápoles, Sicília e Sardenha vêm de Aragão. Milão é tomada da França.']
+   },
+   p:[{k:'gan',t:'Gante, 1500',x:'Nasce Carlos. Ele junta as heranças de quatro avós e, em 1519, é eleito imperador.',img:'carlos',a:'end'},
+      {k:'tor',t:'Tordesilhas',x:'Onde a mãe de Carlos, Joana de Castela, viveu confinada por quase 50 anos. A mesma cidade do tratado de 1494 que dividiu o mundo entre Portugal e Castela.',img:'joana',a:'end'},
+      {k:'vie',t:'Viena',x:'Terra do avô, o imperador Maximiliano I, que montou a rede de casamentos da família.',img:'maximiliano'}],
+   c:'Por uma cadeia de casamentos, Carlos herda a Espanha e a América, os Países Baixos, a Áustria e o sul da Itália. Em 1519 é eleito imperador. Nunca um rei europeu teve tanto.' },
+
+ { d:'1556', t:'A herança se divide em dois ramos', box:EUROPA,
+   leg:[['esp','Filipe II, ramo espanhol'],['aus','Fernando I, ramo austríaco']],
+   f:{esp:['Spain','Netherlands','Belgium','Luxembourg'], esp_l:['Italy'], aus:['Austria','Czechia','Slovenia'], aus_l:['Hungary','Croatia','Slovakia']},
+   info:{
+     'Spain':['Filipe II','Recebe Espanha, América, Itália e Países Baixos. Madri vira capital em 1561.'],
+     'Netherlands':['Países Baixos com Filipe II','Filipe é visto como estrangeiro: espanhol, distante e duro com os calvinistas. O pai, Carlos, era "da terra".'],
+     'Belgium':['Países Baixos com Filipe II','Filipe é visto como estrangeiro: espanhol, distante e duro com os calvinistas.'],
+     'Italy':['Itália espanhola','Nápoles, Sicília, Sardenha e Milão ficam com Filipe II.'],
+     'Austria':['Fernando I','Fica com as terras austríacas, a Boêmia, a Hungria e o título de imperador.'],
+     'Czechia':['Boêmia','Com o ramo austríaco.']
+   },
+   p:[{k:'mad',t:'Madri',x:'Filipe II, filho de Carlos. Rei da Espanha a partir de 1556 e de Portugal a partir de 1580.',img:'filipe'},
+      {k:'yus',t:'Mosteiro de Yuste',x:'Carlos V abdica e se retira para este mosteiro, onde morre em 1558.',img:'carlos',a:'end'},
+      {k:'vie',t:'Viena',x:'Fernando I, irmão de Carlos. Imperador a partir de 1556.',img:'fernando'}],
+   c:'Carlos abdica. O filho, Filipe II, fica com Espanha, América, Itália e Países Baixos. O irmão, Fernando, fica com a Áustria e o título de imperador. A partir daqui há dois ramos Habsburgo.' },
+
+ { d:'1580', t:'União Ibérica', box:EUROPA,
+   leg:[['esp','Reinos de Filipe II'],['aus','Ramo austríaco']],
+   f:{esp:['Spain','Portugal','Netherlands','Belgium','Luxembourg'], esp_l:['Italy'], aus:['Austria','Czechia','Slovenia'], aus_l:['Hungary','Croatia','Slovakia']},
+   info:{
+     'Portugal':['Portugal entra na coroa de Filipe II','Dom Sebastião morre em 1578 sem filhos. O tio, o cardeal D. Henrique, morre em 1580. Filipe II, neto de D. Manuel, assume e promete manter as leis portuguesas.'],
+     'Spain':['Espanha','Agora com Portugal e todo o império português: Brasil, África e Ásia.'],
+     'Netherlands':['Países Baixos','Já em revolta desde 1568.']
+   },
+   p:[{k:'lis',t:'Lisboa',x:'Dom Sebastião, rei de Portugal desde criança, sem herdeiros.',img:'sebastiao'},
+      {k:'alc',t:'Alcácer-Quibir, 1578',x:'Dom Sebastião morre numa cruzada no Marrocos. O corpo nunca é identificado com certeza, e nasce o mito do "rei encoberto".'},
+      {k:'mad',t:'Madri',x:'Filipe II acrescenta Portugal aos seus reinos. União que dura até 1640.',img:'filipe'}],
+   c:'O rei de Portugal morre sem herdeiro e Filipe II assume o trono português. De 1580 a 1640, Portugal e o Brasil têm o mesmo rei que a Espanha.' },
+
+ { d:'1581', t:'Nascem as Províncias Unidas', box:[[-11,35.5],[18,56]],
+   leg:[['esp','Reinos de Filipe II'],['nl','Províncias Unidas, rebeldes']],
+   f:{esp:['Spain','Portugal','Belgium','Luxembourg'], esp_l:['Italy'], nl:['Netherlands']},
+   info:{
+     'Netherlands':['Províncias Unidas','Sete províncias do norte. Revolta a partir de 1568. Em 1581 o Ato de Abjuração depõe Filipe II. A guerra vai até 1648, com a Trégua dos Doze Anos (1609–1621) no meio.'],
+     'Belgium':['Países Baixos espanhóis','O sul, reconquistado pela Espanha, fica católico. Muitos calvinistas e comerciantes fogem para o norte, sobretudo para Amsterdã.'],
+     'Spain':['Império de Filipe II','A Espanha passa a fechar seus portos aos navios holandeses. Os holandeses, que transportavam e refinavam açúcar, vão buscá-lo em outro lugar.'],
+     'Portugal':['Portugal sob Filipe II','Os portos portugueses também se fecham aos holandeses. O comércio do açúcar brasileiro fica ameaçado.']
+   },
+   p:[{k:'del',t:'Delft',x:'Guilherme de Orange lidera a revolta contra a Espanha. É assassinado aqui em 1584, a mando de Filipe II.',img:'orange',a:'end'},
+      {k:'ams',t:'Amsterdã',x:'Recebe refugiados do sul e vira o centro do comércio europeu.'},
+      {k:'bru',t:'Bruxelas',x:'Sede do governo espanhol nos Países Baixos do sul.',a:'end',dy:12},
+      {k:'mad',t:'Madri',x:'Filipe II, agora inimigo declarado das Províncias Unidas.',img:'filipe'}],
+   c:'As províncias do norte, calvinistas, se revoltam em 1568 e renegam Filipe II em 1581. Em guerra com a Espanha, atacam o império espanhol, e o Brasil agora faz parte dele.' },
+
+ { d:'1621 em diante', t:'Para onde o livro vai', box:[[-48,-16],[20,58]],
+   leg:[['esp','Coroa de Filipe IV'],['nl','Províncias Unidas']],
+   f:{esp:['Spain','Portugal','Belgium','Luxembourg','Brazil'], esp_l:['Italy'], nl:['Netherlands']},
+   info:{
+     'Brazil':['Brasil','Colônia portuguesa, governada pelo rei da Espanha. Maior produtor de açúcar do mundo, com engenhos na Bahia e em Pernambuco, movidos por trabalho escravizado. (O Brasil da época era bem menor que o atual.)'],
+     'Netherlands':['Províncias Unidas','Em 1621 acaba a Trégua dos Doze Anos e é fundada a Companhia das Índias Ocidentais (WIC), com o direito de fazer comércio e guerra no Atlântico.'],
+     'Portugal':['Portugal','Em 1640 se separa da Espanha, mas a guerra no Brasil continua até 1654.'],
+     'Spain':['Espanha','Filipe IV reina de 1621 a 1665. Precisa defender um império espalhado por vários continentes.']
+   },
+   p:[{k:'ams',t:'Amsterdã, 1621',x:'Fundação da Companhia das Índias Ocidentais (WIC), financiada por comerciantes e investidores.'},
+      {k:'ssa',t:'Salvador, 1624',x:'A WIC toma a capital do Brasil. Uma esquadra luso-espanhola a retoma em 1625.'},
+      {k:'rec',t:'Olinda e Recife, 1630',x:'Os holandeses tomam Pernambuco e ficam até 1654.'},
+      {k:'lis',t:'Lisboa',x:'Sede do governo português, sob o rei espanhol até 1640.',a:'end'}],
+   c:'Fim da trégua, nasce a WIC e começam os ataques ao Brasil: Salvador em 1624 e Pernambuco em 1630. É aqui que entra o resto do livro de Daróz.' }
+];
+
+const root = document.documentElement;
+const css = n => getComputedStyle(root).getPropertyValue('--'+n).trim();
+function colorFor(key){
+  if (!key) return css('land');
+  const light = key.endsWith('_l'), base = css(light ? key.slice(0,-2) : key);
+  return light ? d3.interpolateRgb(css('land'), base)(0.45) : base;
+}
+
+const Wd = 1000, Ht = 680;
+const map = d3.select('#map');
+const svg = map.insert('svg', '#tip').attr('viewBox', `0 0 ${Wd} ${Ht}`).attr('role','img')
+  .attr('aria-label','Mapa da Europa do século XVI');
+const proj = d3.geoMercator();
+const path = d3.geoPath(proj);
+const gL = svg.append('g'), gP = svg.append('g');
+const tip = document.getElementById('tip');
+let i = 0, feats = [];
+
+function fit(box){
+  proj.fitExtent([[10,10],[Wd-10,Ht-10]], {type:'MultiPoint', coordinates:[box[0],[box[1][0],box[0][1]],box[1],[box[0][0],box[1][1]]]});
+}
+function nameOf(d){ const n = d.properties.name; return ALIAS[n] || n; }
+function keyOf(name){
+  const f = S[i].f;
+  for (const k in f) if (f[k].includes(name)) return k;
+  return null;
+}
+
+function showTip(html, ev){
+  tip.innerHTML = html;
+  tip.classList.add('on');
+  moveTip(ev);
+}
+function moveTip(ev){
+  const r = map.node().getBoundingClientRect();
+  let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  if (x + tw > r.width - 6) x = ev.clientX - r.left - tw - 14;
+  if (y + th > r.height - 6) y = ev.clientY - r.top - th - 14;
+  tip.style.left = Math.max(6, x) + 'px';
+  tip.style.top = Math.max(6, y) + 'px';
+}
+function hideTip(){ tip.classList.remove('on'); }
+function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function tipHTML(title, text, img){
+  const body = `<div><b>${esc(title)}</b>${text ? esc(text) : ''}${img ? `<span class="cred">${esc(CRED[img])}</span>` : ''}</div>`;
+  return img ? `<div class="row"><img src="${IMG[img]}" alt="${esc(CRED[img])}" loading="lazy">${body}</div>` : body;
+}
+
+const stepsBox = d3.select('#steps');
+stepsBox.selectAll('button').data(S).join('button')
+  .text((d,k) => (k+1) + '. ' + d.d)
+  .on('click', (e,d) => { i = S.indexOf(d); draw(true); });
+
+function draw(animate){
+  const s = S[i];
+  d3.select('#date').text(s.d + ' · etapa ' + (i+1) + ' de ' + S.length);
+  d3.select('#title').text(s.t);
+  d3.select('#cap').text(s.c);
+  stepsBox.selectAll('button').attr('aria-current', (d,k) => k === i ? 'true' : 'false');
+  d3.select('#legend').html(s.leg.map(([k,l,shape]) =>
+    `<span><i class="${shape||''}" style="background:${colorFor(k)}"></i>${l}</span>`).join(''));
+  fit(s.box);
+  const t = d3.transition().duration(animate ? 700 : 0).ease(d3.easeCubicInOut);
+  gL.selectAll('path')
+    .classed('has-info', d => !!s.info[nameOf(d)])
+    .transition(t).attr('d', path).attr('fill', d => colorFor(keyOf(nameOf(d))));
+  const pts = gP.selectAll('g.pt').data(s.p, d => d.k + d.t).join(
+    en => {
+      const g = en.append('g').attr('class','pt').attr('opacity',0)
+        .attr('transform', d => `translate(${proj(LL[d.k])})`);
+      g.append('circle').attr('class','halo').attr('r',14);
+      g.append('circle').attr('class','dot').attr('r',6).attr('stroke-width',2);
+      g.append('text').attr('dominant-baseline','central')
+        .attr('text-anchor', d => d.a || 'start')
+        .attr('x', d => d.a === 'end' ? -11 : 11).attr('y', d => d.dy || 0).text(d => d.t);
+      g.on('mouseenter', (ev,d) => showTip(tipHTML(d.t, d.x, d.img), ev))
+       .on('mousemove', moveTip).on('mouseleave', hideTip)
+       .on('click', (ev,d) => { ev.stopPropagation(); showTip(tipHTML(d.t, d.x, d.img), ev); });
+      return g;
+    },
+    up => up,
+    ex => ex.remove()
+  );
+  pts.select('circle.dot').attr('fill', d => colorFor(d.c || 'dot')).attr('stroke', css('edge'));
+  pts.transition(t).attr('opacity',1).attr('transform', d => `translate(${proj(LL[d.k])})`);
+  hideTip();
+}
+
+d3.select('#prev').on('click', () => { i = (i - 1 + S.length) % S.length; draw(true); });
+d3.select('#next').on('click', () => { i = (i + 1) % S.length; draw(true); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { i = (i + 1) % S.length; draw(true); }
+  if (e.key === 'ArrowLeft') { i = (i - 1 + S.length) % S.length; draw(true); }
+});
+svg.on('click', hideTip);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw(false));
+
+d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json').then(w => {
+  feats = topojson.feature(w, w.objects.countries).features.filter(d => {
+    const [lon, lat] = d3.geoCentroid(d);
+    return lon > -85 && lon < 75 && lat > -60;
+  });
+  fit(S[i].box);
+  gL.selectAll('path').data(feats).join('path').attr('class','land')
+    .attr('d', path).attr('stroke', css('edge')).attr('stroke-width', 0.8)
+    .on('mouseenter', (ev,d) => {
+      const n = nameOf(d), info = S[i].info[n];
+      showTip(info ? tipHTML(info[0], info[1]) : tipHTML(PT[n] || n, ''), ev);
+    })
+    .on('mousemove', moveTip).on('mouseleave', hideTip)
+    .on('click', (ev,d) => {
+      ev.stopPropagation();
+      const n = nameOf(d), info = S[i].info[n];
+      showTip(info ? tipHTML(info[0], info[1]) : tipHTML(PT[n] || n, ''), ev);
+    });
+  draw(false);
+}).catch(() => {
+  d3.select('#cap').text('Não consegui carregar o mapa. Ele precisa de internet para baixar os contornos dos países.');
+});
+draw(false);
+</script>
+</body>
+</html>
