@@ -86,6 +86,7 @@ figure.plate svg.map{display:block;width:100%;height:auto;user-select:none}
 .explicatio li{display:flex;align-items:center;gap:9px;font-size:17px}
 .swatch{width:26px;height:16px;flex:none;border:1px solid var(--ink);position:relative}
 .swatch.pin{width:14px;height:14px;border-radius:50%}
+.swatch.rota{height:0;border:0;border-top:3px dashed;background:none!important;align-self:center}
 
 .turn{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px -8px 0;padding:12px 8px 14px;position:sticky;bottom:0;z-index:3;background-color:var(--paper);border-top:1px solid var(--rule)}
 .turn button{font-family:var(--display);font-size:18px;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--rule);padding:4px 2px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,color .2s}
@@ -125,6 +126,7 @@ figure.plate svg.map{display:block;width:100%;height:auto;user-select:none}
 .map .band{fill:none;pointer-events:none}
 .map .coastline{fill:none;stroke:var(--ink);stroke-width:.9;pointer-events:none}
 .map .grat{fill:none;stroke:var(--ink);stroke-width:.5;opacity:.2;pointer-events:none}
+.map .route{fill:none;stroke-width:3;stroke-dasharray:9 7;stroke-linecap:round;stroke-opacity:.85;pointer-events:none}
 .map .pt{cursor:help}
 .map .pt text{font-family:var(--display);font-style:italic;font-size:25px;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
 .map .sea-name{font-family:var(--display);font-style:italic;font-size:17px;letter-spacing:.32em;fill:var(--ink-soft);opacity:.62;pointer-events:none}
@@ -141,6 +143,7 @@ figure.plate svg.map{display:block;width:100%;height:auto;user-select:none}
   .cartouche .c-anno{font-size:11.5px}
   .cartouche .c-title{font-size:14px}
   .map .pt text{font-size:38px;stroke-width:6px}
+  .map .route{stroke-width:5;stroke-dasharray:14 10}
   .map .sea-name{font-size:24px}
   .verso{padding-left:10px;padding-right:10px}
   .verso .runhead,.verso .explicatio,.verso .plate-note{margin-left:8px;margin-right:8px}
@@ -231,7 +234,8 @@ const LL = {
   fra:[8.68,50.11], aac:[6.08,50.78], mai:[8.27,50.0], col:[6.96,50.94], trv:[6.64,49.75], pra:[14.42,50.09],
   hei:[8.69,49.4], ber:[13.4,52.52], gan:[3.72,51.05], tor:[-5.0,41.5], mad:[-3.7,40.42], yus:[-5.74,40.1],
   lis:[-9.14,38.72], alc:[-5.9,35.0], ams:[4.9,52.37], del:[4.36,52.01], bru:[4.35,50.85], ssa:[-38.5,-12.97], rec:[-34.88,-8.05],
-  pav:[9.16,45.19], moh:[18.68,45.99], tun:[10.18,36.81], aug:[10.9,48.37], ist:[28.98,41.01], lep:[21.2,38.25], par:[2.35,48.86], nor:[5.6,52.6]
+  pav:[9.16,45.19], moh:[18.68,45.99], tun:[10.18,36.81], aug:[10.9,48.37], ist:[28.98,41.01], lep:[21.2,38.25], par:[2.35,48.86], nor:[5.6,52.6],
+  gda:[18.65,54.35], ban:[106.15,-6.02], mou:[-1.25,5.1], gui:[-58.3,6.8], cor:[-27,33]
 };
 const PT = {
   'Spain':'Espanha','Portugal':'Portugal','France':'França','Italy':'Itália','Germany':'Alemanha','Austria':'Áustria',
@@ -467,6 +471,57 @@ const S = [
 <p>A guerra vai durar até 1648, com uma pausa: a Trégua dos Doze Anos, de 1609 a 1621. A Espanha fecha seus portos aos navios holandeses, que precisam buscar em outro lugar o comércio que perderam, inclusive o do açúcar.</p>`,
    q:'O que pesou mais na revolta holandesa: religião, impostos ou comércio?' },
 
+ { d:'1580 a 1600', anno:'MDLXXX', t:'O açúcar passa pela Holanda', short:'A rota do açúcar', box:[[-44,-14],[24,58]],
+   leg:[['esp','Coroa de Filipe II: produz'],['nl','Províncias Unidas: frete, refino, crédito'],['esp','Açúcar bruto, em navios portugueses','rota'],['nl','Açúcar em navios holandeses','rota']],
+   f:{esp:['Spain','Portugal','Brazil','Belgium','Luxembourg'], esp_l:['Italy'], nl:['Netherlands']},
+   info:{
+     'Brazil':['Brasil','Produz o açúcar. Engenhos na Bahia e em Pernambuco, de senhores portugueses, movidos por trabalho de africanos escravizados.'],
+     'Portugal':['Portugal','Recebe o açúcar em Lisboa e no Porto. Tem o rei da Espanha, mas leis e governo próprios.'],
+     'Netherlands':['Províncias Unidas','Não produzem açúcar: transportam, refinam, revendem e financiam. Pelo livro, mesmo em guerra com a Espanha, o comércio continua.'],
+     'Spain':['Espanha','Em guerra com os holandeses, mas, por um tempo, ainda negociando com eles.'],
+     'Germany':['Norte da Europa','Acréscimo: parte do açúcar refinado em Amsterdã é revendida aqui e no Báltico.']
+   },
+   p:[{k:'rec',t:'Pernambuco',x:'Engenhos de açúcar movidos por trabalho escravizado. Com a Bahia, o centro da produção.',a:'end',dy:-16},
+      {k:'ssa',t:'Bahia',x:'Salvador, capital da colônia, e os engenhos do Recôncavo.',a:'end',dy:16},
+      {k:'lis',t:'Lisboa',x:'Chegada do açúcar. Acréscimo: aqui a usura era proibida pela Igreja e pela lei, e os mercadores a contornavam com letras de câmbio, sociedades e adiantamentos sobre a safra.',a:'end'},
+      {k:'ams',t:'Amsterdã',x:'Acréscimo: o açúcar bruto vira açúcar branco nas refinarias daqui, a etapa que mais agrega valor. O juro moderado entre comerciantes é aceito. Muitos dos mercadores portugueses da cidade são judeus e cristãos-novos fugidos da Inquisição.',a:'end'},
+      {k:'gda',t:'Báltico',x:'Acréscimo: um dos destinos do açúcar refinado.'}],
+   r:[{c:'esp',pts:['ssa',[-35.6,-12],[-33.4,-7.6],[-27,9],[-15,30],'lis']},
+      {c:'nl',pts:['lis',[-10.6,43.6],[-5.8,48.6],[1.3,50.7],'ams']},
+      {c:'nl',pts:['ams',[5.6,54.6],[7.9,57.8],[11.2,57.6],[12.7,55.9],[15.6,55.1],'gda']}],
+   body:`<p><b>Pelo livro.</b> Mesmo em guerra, neerlandeses e espanhóis continuavam comerciando, e navios neerlandeses frequentavam os portos que negociavam açúcar.</p>
+<p><b>Acréscimo.</b> Os holandeses não produziam açúcar. Faziam o resto da cadeia: o transporte, o refino em Amsterdã (o mascavo virava açúcar branco, a etapa que mais agregava valor), a venda no norte da Europa e o crédito ao negócio.</p>
+<p>Sobre o crédito: em Lisboa a usura era proibida pela Igreja e pela lei, e se contornava com letras de câmbio, sociedades e adiantamentos sobre a safra. Em Amsterdã, protestante, o juro moderado entre comerciantes era aceito. Muitos dos "mercadores portugueses de Amsterdã" eram judeus e cristãos-novos fugidos da Inquisição, com parentes em Lisboa e no Brasil.</p>
+<p><b>Nota do leitor.</b> Não mudou muito: o Brasil ainda é uma grande máquina de commodity. Caio Prado Júnior chamou isso de "sentido da colonização" (<i>Formação do Brasil Contemporâneo</i>, 1942): uma colônia organizada para abastecer o mercado de fora.</p>`,
+   q:'Se os holandeses tivessem ficado com Pernambuco, teriam trazido o refino para cá?' },
+
+ { d:'1585 a 1602', anno:'MDLXXXV', t:'Do embargo às colônias', short:'Embargo e colônias', box:[[-62,-38],[122,66]],
+   leg:[['esp','Coroa de Filipe II'],['nl','Províncias Unidas'],['nl_l','Onde os holandeses vão buscar comércio'],['nl','Viagens holandesas','rota']],
+   f:{esp:['Spain','Portugal','Brazil','Belgium','Luxembourg'], nl:['Netherlands'], nl_l:['Indonesia','Ghana','Guyana','Suriname']},
+   info:{
+     'Portugal':['Portugal','Pelo livro: aceitou a anexação, e por isso as colônias ficaram preservadas num primeiro momento. Mas foi levado às guerras da Espanha.'],
+     'Spain':['Espanha','Pelo livro: Filipe II manda apreender navios neerlandeses nos portos que negociavam açúcar.'],
+     'Netherlands':['Províncias Unidas','Pelo livro: sem esse comércio, vão buscar colônias na África, na Ásia e na América do Sul. Acréscimo: em 1602 nasce em Amsterdã a VOC, a Companhia das Índias Orientais.'],
+     'Brazil':['Brasil','Colônia portuguesa sob o rei da Espanha: agora, terra do inimigo.'],
+     'Indonesia':['Ilhas das especiarias','Acréscimo: a primeira viagem holandesa chega a Bantam, em Java, em 1596.'],
+     'Ghana':['Costa da Mina','Acréscimo: holandeses comerciam ouro nesta costa desde o fim do século XVI.'],
+     'Guyana':['Guianas','Acréscimo: no começo do século XVII, holandeses abrem postos de comércio nesta costa.'],
+     'Suriname':['Guianas','Acréscimo: no começo do século XVII, holandeses abrem postos de comércio nesta costa.']
+   },
+   p:[{k:'mad',t:'Madri',x:'Pelo livro: Filipe II manda apreender os navios neerlandeses. Acréscimo: o embargo mais lembrado é o de 1585, nos portos da Espanha e de Portugal (conferir a data no livro).',img:'filipe',dy:10},
+      {k:'cor',t:'Guerra de corso',lab:'Corso',x:'Pelo livro: os conflitos crescem até a guerra de corso. Acréscimo: o corsário ataca navios inimigos com uma carta de corso, autorização de um governo, e fica com parte do que toma. O pirata não tem autorização de ninguém.'},
+      {k:'mou',t:'Costa da Mina',x:'Acréscimo: ouro da África Ocidental, desde o fim do século XVI.',dy:8},
+      {k:'ban',t:'Bantam, 1596',x:'Acréscimo: a primeira viagem holandesa à Ásia chega a Java.',a:'end'},
+      {k:'gui',t:'Guianas',x:'Acréscimo: postos de comércio no começo do século XVII.',dy:10}],
+   r:[{c:'nl',pts:['ams',[1.3,50.7],[-6.5,48],[-13,38],[-19,22],[-18,12],[-9,4.6],'mou']},
+      {c:'nl',pts:[[-18,12],[-10,-8],[2,-25],[18,-37],[40,-33],[75,-15],[100,-8],'ban']},
+      {c:'nl',pts:[[-19,22],[-38,14],[-52,8.5],'gui']}],
+   body:`<p><b>Pelo livro.</b> Como Portugal aceitou a anexação, as colônias ficaram preservadas num primeiro momento. Mas Portugal foi levado às guerras da Espanha, e os conflitos com os neerlandeses aumentaram, inclusive com a guerra de corso.</p>
+<p>Quando Filipe II manda apreender navios neerlandeses nos portos que negociavam açúcar, o comércio azeda. Os Países Baixos vão buscar colônias na África, na Ásia e na América do Sul. Aqui a conversa começa a virar para o Brasil.</p>
+<p><b>Acréscimo.</b> Corso não é pirataria: o corsário age com carta de corso, autorização de um governo. O embargo mais lembrado é o de 1585 (conferir a data no livro). A primeira viagem holandesa chega a Java em 1596, e em 1602 nasce a VOC. E Portugal não foi absorvido: eram duas coroas com o mesmo rei.</p>
+<p><b>Ligação minha.</b> Os holandeses viviam de transportar e refinar o açúcar dos portos portugueses. Fechados os portos, a saída era buscar o açúcar na fonte, e o Brasil agora era terra do rei inimigo.</p>`,
+   q:'Fechar os portos parecia punir os holandeses. Por que acabou empurrando-os para o Brasil?' },
+
  { d:'1621 em diante', anno:'MDCXXI', t:'Para onde isso leva', short:'Ao Brasil', box:[[-48,-16],[20,58]],
    leg:[['esp','Coroa de Filipe IV'],['nl','Províncias Unidas']],
    f:{esp:['Spain','Portugal','Belgium','Luxembourg','Brazil'], esp_l:['Italy'], nl:['Netherlands']},
@@ -477,8 +532,8 @@ const S = [
      'Spain':['Espanha','Filipe IV reina de 1621 a 1665 e precisa defender um império espalhado por vários continentes.']
    },
    p:[{k:'ams',t:'Amsterdã, 1621',x:'Fundação da Companhia das Índias Ocidentais (WIC), financiada por comerciantes e investidores.'},
-      {k:'ssa',t:'Salvador, 1624',x:'A WIC toma a capital do Brasil. Uma esquadra luso-espanhola a retoma em 1625.'},
-      {k:'rec',t:'Olinda e Recife, 1630',x:'Os holandeses tomam Pernambuco e ficam até 1654.'},
+      {k:'ssa',t:'Salvador, 1624',x:'A WIC toma a capital do Brasil. Uma esquadra luso-espanhola a retoma em 1625.',dy:16},
+      {k:'rec',t:'Olinda e Recife, 1630',x:'Os holandeses tomam Pernambuco e ficam até 1654.',dy:-16},
       {k:'lis',t:'Lisboa',x:'Sede do governo português, sob o rei espanhol até 1640.',a:'end'}],
    body:`<p>Esta prancha é só o horizonte: onde toda essa cadeia vai dar. Em 1621 a trégua termina e é fundada a Companhia das Índias Ocidentais (WIC), uma empresa privada com o direito de comerciar, fazer guerra e governar territórios no Atlântico.</p>
 <p>Os alvos vêm em seguida: Salvador, capital do Brasil, em 1624, retomada em 1625; e Pernambuco, em 1630, onde os holandeses ficam até 1654.</p>`,
@@ -501,7 +556,7 @@ const proj = d3.geoMercator();
 const path = d3.geoPath(proj);
 const seaRect = svg.append('rect').attr('x',IN).attr('y',IN).attr('width',VW-2*IN).attr('height',VH-2*IN);
 const gMap = svg.append('g').attr('clip-path','url(#mapclip)');
-const gRings = gMap.append('g'), gLand = gMap.append('g'), gBand = gMap.append('g'), gCoast = gMap.append('g'), gGrat = gMap.append('g'), gSeas = gMap.append('g'), gPts = gMap.append('g');
+const gRings = gMap.append('g'), gLand = gMap.append('g'), gBand = gMap.append('g'), gCoast = gMap.append('g'), gGrat = gMap.append('g'), gSeas = gMap.append('g'), gRoutes = gMap.append('g'), gPts = gMap.append('g');
 const gFrame = svg.append('g'), gRose = svg.append('g');
 const tip = document.getElementById('tip');
 let i = 0, feats = [], coastMesh = null, ready = false;
@@ -625,6 +680,10 @@ function paintMap(){
     gSeas.selectAll('text').data(seas, o => o.t).join('text').attr('class','sea-name')
       .attr('x', o => o.xy[0]).attr('y', o => o.xy[1]).attr('text-anchor','middle').text(o => o.t);
   }
+  const routeLine = d3.line().curve(d3.curveCatmullRom.alpha(.5));
+  gRoutes.selectAll('path').data(s.r || []).join('path').attr('class','route')
+    .attr('stroke', d => css(d.c || 'ink'))
+    .attr('d', d => routeLine(d.pts.map(q => proj(typeof q === 'string' ? LL[q] : q))));
   const pts = gPts.selectAll('g.pt').data(s.p, d => d.k + d.t).join(en => {
       const g = en.append('g').attr('class','pt');
       g.append('circle').attr('class','halo').attr('r',18).attr('fill','transparent');
@@ -652,6 +711,7 @@ function fillText(){
   d3.select('#question').text(s.q || '');
   d3.select('#legend').html(s.leg.map(([k,l,shape]) => {
     const base = css(colorKey(k)), land = css('land');
+    if (shape === 'rota') return `<li><span class="swatch rota" style="border-top-color:${base}"></span>${esc(l)}</li>`;
     const fill = shape ? base : d3.interpolateRgb(land, base)(k.endsWith('_l') ? .3 : .62);
     return `<li><span class="swatch ${shape?'pin':''}" style="background:${fill}"></span>${esc(l)}</li>`; }).join(''));
   d3.select('#c-title').text(s.short);
