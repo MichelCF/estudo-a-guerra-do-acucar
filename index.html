@@ -78,6 +78,10 @@ figure.plate svg.map{display:block;width:100%;height:auto;user-select:none}
 .comment li::marker{color:var(--ink-faint)}
 .comment b{font-weight:600}
 .comment em{font-style:italic}
+.comment table{width:100%;border-collapse:collapse;margin:.3em 0 1em;font-size:.93em;line-height:1.35}
+.comment th,.comment td{text-align:left;vertical-align:top;padding:.4em .5em .4em 0;border-bottom:1px solid var(--rule)}
+.comment thead th{font-family:var(--display);font-weight:normal;border-bottom:1.5px solid var(--ink-soft)}
+.comment tbody th{font-weight:600;color:var(--ink-soft);white-space:nowrap}
 .ponder{margin:22px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);max-width:62ch}
 .ponder h2,.explicatio h2{font-family:var(--display-sc);font-weight:400;font-size:16px;letter-spacing:.07em;color:var(--ink-soft);margin:0 0 6px}
 .ponder p{margin:0;font-style:italic}
@@ -219,6 +223,7 @@ const IMG = {
   lepanto: W+'3/3d/Laureys_a_Castro_-_The_Battle_of_Lepanto.jpeg/330px-Laureys_a_Castro_-_The_Battle_of_Lepanto.jpeg',
   viena1529: W+'f/f6/Siegeofvienna1529.jpg/330px-Siegeofvienna1529.jpg',
   augsburgo: W+'e/e0/Druck_Augsburger_Reichsfrieden.jpg/330px-Druck_Augsburger_Reichsfrieden.jpg',
+  acao: W+'e/ed/VOC_aandeel_9_september_1606.jpg/330px-VOC_aandeel_9_september_1606.jpg',
   alba: W+'7/7e/Willem_Key_-_Don_Fernando_%C3%81lvarez_de_Toledo%2C_III_duque_de_Alba%2C_Fundaci%C3%B3n_Casa_de_Alba.jpg/330px-Willem_Key_-_Don_Fernando_%C3%81lvarez_de_Toledo%2C_III_duque_de_Alba%2C_Fundaci%C3%B3n_Casa_de_Alba.jpg'
 };
 const CRED = {
@@ -227,7 +232,7 @@ const CRED = {
   bula:'Selo de ouro da Bula de 1356', eleicao:'Codex Balduini, c. 1340: os sete eleitores escolhem Henrique VII',
   orange:'Adriaen Thomasz. Key, c. 1579', sebastiao:'Cristóvão de Morais, c. 1572', maximiliano:'Albrecht Dürer, 1519',
   joana:'Retrato flamengo, c. 1500', solimao:'Atribuído a Ticiano, c. 1530', francisco:'Jean Clouet, c. 1530',
-  lepanto:'Laureys a Castro, século XVII', viena1529:'Gravura do cerco de Viena, 1529', augsburgo:'Impressão do tratado de Augsburgo, 1555', alba:'Willem Key, c. 1568'
+  lepanto:'Laureys a Castro, século XVII', viena1529:'Gravura do cerco de Viena, 1529', augsburgo:'Impressão do tratado de Augsburgo, 1555', alba:'Willem Key, c. 1568', acao:'Ação da VOC, 9 de setembro de 1606'
 };
 const LL = {
   wit:[12.65,51.87], gen:[6.14,46.2], lon:[-0.13,51.5], rom:[12.5,41.9], tre:[11.12,46.07], vie:[16.37,48.21],
@@ -236,7 +241,7 @@ const LL = {
   lis:[-9.14,38.72], alc:[-5.9,35.0], ams:[4.9,52.37], del:[4.36,52.01], bru:[4.35,50.85], ssa:[-38.5,-12.97], rec:[-34.88,-8.05],
   pav:[9.16,45.19], moh:[18.68,45.99], tun:[10.18,36.81], aug:[10.9,48.37], ist:[28.98,41.01], lep:[21.2,38.25], par:[2.35,48.86], nor:[5.6,52.6],
   gda:[18.65,54.35], ban:[106.15,-6.02], mou:[-1.25,5.1], gui:[-58.3,6.8], cor:[-27,33],
-  mdr:[-16.9,32.65], stp:[6.6,0.3], sdo:[-69.9,18.5], ven:[12.34,45.44], ant:[4.4,51.22]
+  mdr:[-16.9,32.65], stp:[6.6,0.3], sdo:[-69.9,18.5], ven:[12.34,45.44], ant:[4.4,51.22], cab:[18.47,-34.36], bat:[106.85,-6.2]
 };
 const PT = {
   'Spain':'Espanha','Portugal':'Portugal','France':'França','Italy':'Itália','Germany':'Alemanha','Austria':'Áustria',
@@ -556,6 +561,38 @@ const S = [
 <p><b>Ligação minha.</b> Os holandeses viviam de transportar e refinar o açúcar dos portos portugueses. Fechados os portos, a saída era buscar o açúcar na fonte, e o Brasil agora era terra do rei inimigo.</p>`,
    q:'Fechar os portos parecia punir os holandeses. Por que acabou empurrando-os para o Brasil?' },
 
+ { d:'1602 e 1621', anno:'MDCII', t:'As companhias: VOC e WIC', short:'VOC e WIC', box:[[-100,-45],[150,62]],
+   leg:[['nl','Províncias Unidas'],['oto_l','Monopólio da VOC'],['fra_l','Monopólio da WIC'],['oto','Rota da VOC','rota'],['fra','Rota da WIC','rota']],
+   f:{nl:['Netherlands'], oto_l:['South Africa', 'Mozambique', 'Madagascar', 'Tanzania', 'Kenya', 'Somalia', 'Yemen', 'Oman', 'Iran', 'Pakistan', 'India', 'Sri Lanka', 'Bangladesh', 'Myanmar', 'Thailand', 'Cambodia', 'Vietnam', 'Laos', 'Malaysia', 'Indonesia', 'Philippines', 'China', 'Taiwan', 'Japan', 'Timor-Leste', 'Papua New Guinea', 'Australia'], fra_l:['Brazil', 'Argentina', 'Chile', 'Peru', 'Bolivia', 'Paraguay', 'Uruguay', 'Colombia', 'Venezuela', 'Ecuador', 'Guyana', 'Suriname', 'Mexico', 'Guatemala', 'Honduras', 'Nicaragua', 'Costa Rica', 'Panama', 'El Salvador', 'Belize', 'Cuba', 'Dominican Rep.', 'Haiti', 'Jamaica', 'Puerto Rico', 'Bahamas', 'Trinidad and Tobago', 'United States of America', 'Canada', 'Mauritania', 'Senegal', 'Gambia', 'Guinea-Bissau', 'Guinea', 'Sierra Leone', 'Liberia', "Côte d'Ivoire", 'Ghana', 'Togo', 'Benin', 'Nigeria', 'Cameroon', 'Eq. Guinea', 'Gabon', 'Congo', 'Dem. Rep. Congo', 'Angola', 'Namibia', 'São Tomé and Principe']},
+   info:{
+     'Netherlands':['Províncias Unidas','Os Estados Gerais dão a carta de privilégio às duas companhias. Quem dirige as companhias e quem governa as cidades são, muitas vezes, as mesmas famílias de comerciantes.'],
+     'Indonesia':['Monopólio da VOC','Do Cabo da Boa Esperança para leste, só a VOC pode comerciar em nome dos holandeses. Inimigos: os portugueses, mas também reinos asiáticos fortes.'],
+     'India':['Monopólio da VOC','Do Cabo da Boa Esperança para leste, só a VOC pode comerciar em nome dos holandeses.'],
+     'Brazil':['Monopólio da WIC','Colônia portuguesa sob o rei da Espanha. Na zona da WIC, o comércio holandês e a guerra contra os ibéricos passam pela companhia.'],
+     'Ghana':['Monopólio da WIC','A África Ocidental também entra na zona da WIC.'],
+     'Spain':['Espanha','O inimigo que a WIC foi criada para atacar no Atlântico.'],
+     'Portugal':['Portugal','Sob o rei da Espanha. Suas colônias na Ásia, na África e no Brasil viram alvo das duas companhias.']
+   },
+   p:[{k:'ams',t:'Amsterdã',x:'A câmara mais rica das duas companhias. A VOC tinha seis câmaras e era dirigida pelos "Dezessete Senhores"; a WIC tinha cinco e era dirigida pelos "Dezenove Senhores", um deles representando o Estado. Na VOC, qualquer um podia comprar ações, negociadas na cidade.',img:'acao',dy:-12},
+      {k:'cab',t:'Cabo da Boa Esperança',lab:'Cabo',x:'A linha que divide: a leste, a VOC; a oeste, a WIC.'},
+      {k:'bat',t:'Batávia, 1619',x:'Acréscimo: a VOC funda aqui, em Java, sua sede na Ásia (hoje Jacarta).',a:'end'},
+      {k:'mou',t:'Costa da Mina',x:'Acréscimo: ouro e comércio da África Ocidental, na zona da WIC.',a:'end'}],
+   r:[{c:'oto',pts:['ams',[1.3,50.7],[-7,47],[-16,30],[-22,10],[-12,-12],[5,-30],'cab',[35,-35],[70,-22],[95,-10],'bat']},
+      {c:'fra',pts:['ams',[1.3,50.7],[-9,46],[-20,32],[-21,16],[-12,6],'mou']},
+      {c:'fra',pts:[[-20,32],[-30,10],[-34,-5]]}],
+   body:`<p><b>Pelo livro.</b> A companhia das Índias Orientais era um exército privado sob controle estatal. O investimento era privado, o Estado dava a autorização e mantinha certas competências, e o papel militar era dar segurança às colônias e às rotas de comércio.</p>
+<p><b>Acréscimo.</b> A autorização era uma carta de privilégio (<i>octrooi</i>) dos Estados Gerais, por prazo fixo e com renovação. Dava o monopólio do comércio holandês numa região e poderes de Estado: construir fortes, nomear governadores, manter soldados e navios de guerra, fazer tratados com reis locais e aplicar justiça. Os funcionários juravam fidelidade aos Estados Gerais. É soberania delegada: a empresa faz o que um Estado faria, em nome dele. E o controle estatal também passava pelas pessoas: quem dirigia as companhias e quem governava as cidades eram, muitas vezes, as mesmas famílias de comerciantes.</p>
+<p><b>Ajuste: os soldados.</b> Não eram companhias mercenárias no sentido clássico, contratadas em bloco com o próprio capitão. Eram contratados um a um, como empregados, com salário, disciplina e juramento. Mas boa parte, muitas vezes a maioria, era estrangeira: alemães sobretudo, também escandinavos, escoceses e franceses. As Províncias Unidas tinham pouca gente e muito dinheiro. Na Ásia, a VOC ainda usava tropas locais e aliados.</p>
+<table><thead><tr><th></th><th>VOC</th><th>WIC</th></tr></thead><tbody>
+<tr><th>Fundação</th><td>1602</td><td>1621, no fim da trégua</td></tr>
+<tr><th>Região</th><td>Do Cabo para leste: Ásia</td><td>Atlântico: África Ocidental e Américas</td></tr>
+<tr><th>Objetivo</th><td>Comércio de especiarias, com a força como meio</td><td>Guerra contra Espanha e Portugal, com o comércio junto</td></tr>
+<tr><th>Direção</th><td>Os Dezessete Senhores</td><td>Os Dezenove Senhores, um deles do Estado</td></tr>
+<tr><th>Dinheiro</th><td>Captado com facilidade; lucrativa por décadas</td><td>Captação lenta, com dinheiro do Estado; vive com dificuldades</td></tr>
+</tbody></table>
+<p>Em uma frase: a VOC era uma empresa que fazia guerra quando precisava; a WIC era quase uma arma de guerra que fazia comércio quando podia. Por isso o ataque ao Brasil foi, ao mesmo tempo, negócio e guerra contra a Espanha. O modelo não era só holandês: os ingleses criaram a sua Companhia das Índias Orientais em 1600.</p>`,
+   q:'Qual a vantagem para um Estado de fazer a guerra por meio de uma empresa, em vez do próprio exército? E qual o risco?' },
+
  { d:'1621 em diante', anno:'MDCXXI', t:'Para onde isso leva', short:'Ao Brasil', box:[[-48,-16],[20,58]],
    leg:[['esp','Coroa de Filipe IV'],['nl','Províncias Unidas']],
    f:{esp:['Spain','Portugal','Belgium','Luxembourg','Brazil'], esp_l:['Italy'], nl:['Netherlands']},
@@ -691,17 +728,20 @@ function paintMap(){
       .attr('class', d => d[1]==='ink' ? 'coast-ink' : 'coast-sea')
       .attr('stroke-width', d => d[0]).attr('stroke-opacity', d => d[1]==='ink' ? .22 : 1)
       .attr('d', path(coastMesh));
+    const [vL, vT] = proj.invert([0, 0]), [vR, vB] = proj.invert([VW, VH]);
+    const vis = feats.filter(d => { const [[l,b],[r,t]] = d.__b;
+      return l > r || (r >= vL - 3 && l <= vR + 3 && t >= vB - 3 && b <= vT + 3); });
     const wash = num('wash'), part = num('wash-part'), band = num('band'), bandPart = num('band-part');
-    gLand.selectAll('path').data(feats).join('path').attr('class','land')
+    gLand.selectAll('path').data(vis).join('path').attr('class','land')
       .attr('d', path)
       .classed('has-info', d => !!s.info[nameOf(d)])
       .attr('fill', d => { const k = keyOf(nameOf(d)); if (!k) return land;
         return d3.interpolateRgb(land, css(colorKey(k)))(k.endsWith('_l') ? part : wash); })
       .on('mouseenter', countryTip).on('mousemove', moveTip).on('mouseleave', hideTip)
       .on('click', (ev,d) => { ev.stopPropagation(); countryTip(ev,d); });
-    defs.selectAll('clipPath.cc').data(feats).join(en => { const c = en.append('clipPath').attr('class','cc').attr('id',(d,k)=>'cc'+k); c.append('path'); return c; })
+    defs.selectAll('clipPath.cc').data(vis).join(en => { const c = en.append('clipPath').attr('class','cc').attr('id',(d,k)=>'cc'+k); c.append('path'); return c; })
       .select('path').attr('d', path);
-    gBand.selectAll('path').data(feats).join('path').attr('class','band')
+    gBand.selectAll('path').data(vis).join('path').attr('class','band')
       .attr('clip-path', (d,k) => `url(#cc${k})`)
       .attr('d', path)
       .attr('stroke', d => { const k = keyOf(nameOf(d)); return k ? css(colorKey(k)) : 'none'; })
@@ -791,8 +831,9 @@ addEventListener('hashchange', () => go(fromHash(), {noHash:true}));
 d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json').then(w => {
   feats = topojson.feature(w, w.objects.countries).features.filter(d => {
     const [lon, lat] = d3.geoCentroid(d);
-    return lon > -85 && lon < 75 && lat > -60;
+    return lat > -60;
   });
+  feats.forEach(d => { d.__b = d3.geoBounds(d); });
   coastMesh = topojson.mesh(w, w.objects.countries, (a, b) => a === b);
   ready = true;
   paintMap();

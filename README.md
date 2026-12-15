@@ -30,7 +30,8 @@ A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário �
 10. **O açúcar passa pela Holanda (1580 a 1600).** O Brasil produz; os holandeses transportam, refinam, revendem e financiam. Com rotas no mapa.
 11. **Quem produzia e quem refinava (por volta de 1600).** Acréscimo, fora do livro: a produção vai do Mediterrâneo às ilhas do Atlântico e ao Brasil; o refino vai de Veneza a Antuérpia e a Amsterdã.
 12. **Do embargo às colônias (1585 a 1602).** Portugal entra nas guerras da Espanha, vem o corso, Filipe II apreende navios, e os holandeses vão à África, à Ásia e à América do Sul.
-13. **Para onde isso leva (1621 em diante).** Nasce a WIC, e vêm Salvador (1624) e Pernambuco (1630).
+13. **As companhias: VOC e WIC (1602 e 1621).** Exército privado sob controle estatal: carta de privilégio, soberania delegada, soldados contratados, e a diferença entre as duas.
+14. **Para onde isso leva (1621 em diante).** Nasce a WIC, e vêm Salvador (1624) e Pernambuco (1630).
 
 ### Resumo
 
@@ -50,6 +51,8 @@ A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário �
 
 **O mapa do açúcar (acréscimo, fora do livro).** A produção foi para o oeste: Mediterrâneo na Idade Média, ilhas do Atlântico (Madeira, Canárias, São Tomé) no século XV e começo do XVI, e o Brasil a partir de 1570, que vira o maior fornecedor da Europa. O refino foi para o norte: Veneza, Antuérpia e, depois de 1585, Amsterdã (e Hamburgo). Índia e China produziam muito, mas para a Ásia. Por volta de 1600, a cadeia europeia era quase uma linha só: Brasil, Lisboa, Amsterdã.
 
+**As companhias.** Pelo livro: a companhia das Índias Orientais era um exército privado sob controle estatal; investimento privado, autorização do Estado, papel militar de proteger colônias e rotas. Acréscimos: a carta de privilégio (*octrooi*) dos Estados Gerais dava monopólio e poderes de Estado (fortes, governadores, soldados, tratados, justiça), uma soberania delegada; diretores e governantes eram muitas vezes as mesmas famílias. Ajuste: os soldados eram contratados um a um, mas boa parte era estrangeira, sobretudo alemães. VOC (1602, Ásia): empresa que fazia guerra quando precisava. WIC (1621, Atlântico): quase uma arma de guerra que fazia comércio quando podia, com o Estado na direção e no dinheiro.
+
 **A cadeia até o Brasil:**
 1. Em 1556, os Países Baixos ficam com Filipe II.
 2. Em 1568, os holandeses calvinistas se revoltam.
@@ -68,6 +71,7 @@ A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário �
 3. Em aberto: como era, na prática, a guerra de desgaste de Guilherme?
 3. Se os holandeses tivessem ficado com Pernambuco, teriam trazido o refino para cá?
 3. Se o refino tivesse ficado em Antuérpia, que voltou a ser espanhola, os holandeses teriam o mesmo interesse no Brasil?
+3. Qual a vantagem para um Estado de fazer a guerra por meio de uma empresa, em vez do próprio exército? E qual o risco?
 3. Fechar os portos parecia punir os holandeses. Por que acabou empurrando-os para o Brasil?
 4. Por que uma empresa privada, a WIC, e não o governo holandês, faz a guerra no Brasil?
 
