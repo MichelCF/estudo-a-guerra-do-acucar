@@ -4,25 +4,29 @@ Estudo do livro *A Guerra do Açúcar: as invasões holandesas no Brasil*, de Ca
 
 O livro não está aqui. São só as anotações e os mapas feitos durante o estudo.
 
-## Como abrir o mapa
+## Como abrir o atlas
 
-Abra o `index.html` no navegador, com dois cliques. Ele precisa de internet para baixar os contornos dos países e os retratos.
+No ar em **https://estudo-a-guerra-do-acucar.vercel.app**. Também abre localmente, com dois cliques no `index.html`, mas precisa de internet para baixar os contornos dos países e os retratos.
 
-- As setas, ou os botões, avançam as etapas.
-- Passe o mouse sobre um país ou um ponto para ver o resumo. No celular, toque.
+A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário à direita. No celular, um embaixo do outro.
+
+- As setas do teclado, ou "Folha anterior / seguinte", viram a folha. O índice das pranchas fica no fim da página.
+- Passe o mouse sobre um país ou um ponto para ver o resumo e o retrato. No celular, toque.
+- Cada prancha tem endereço próprio: `#prancha-5` abre a quinta.
 
 ## Capítulo 1: a Europa que vai invadir o Brasil
 
-### Etapas do mapa
+### Pranchas
 
-1. **1517 a 1600: a Reforma divide a Europa.** Lutero, Calvino, Henrique VIII e a reação católica.
+1. **A Reforma divide a Europa (1517 a 1600).** Lutero, Calvino, Henrique VIII e a reação católica.
 2. **O Sacro Império Romano-Germânico.** O que era e por que não é o mesmo que "Império Habsburgo".
 3. **A eleição do imperador.** Os sete eleitores e a Bula de Ouro, de 1356.
-4. **1519: a herança de Carlos V.** Como os casamentos juntaram meia Europa num só rei.
-5. **1556: a divisão em dois ramos.** Filipe II fica com a Espanha, Fernando I com a Áustria.
-6. **1580: a União Ibérica.** Portugal e o Brasil passam ao rei da Espanha.
-7. **1581: as Províncias Unidas.** Os holandeses renegam Filipe II.
-8. **1621 em diante: para onde o livro vai.** Nasce a WIC, e vêm Salvador (1624) e Pernambuco (1630).
+4. **A herança de Carlos V (1519).** Como os casamentos juntaram meia Europa num só rei.
+5. **As três frentes de Carlos V (1520 a 1555).** França, otomanos e príncipes protestantes, e como uma frente atrapalhava a outra.
+6. **A herança se divide em dois ramos (1556).** Filipe II, a prata da América e o Mediterrâneo disputado com os turcos.
+7. **União Ibérica (1580).** Portugal e o Brasil passam ao rei da Espanha.
+8. **Nascem as Províncias Unidas (1581).** Os holandeses renegam Filipe II.
+9. **Para onde isso leva (1621 em diante).** Nasce a WIC, e vêm Salvador (1624) e Pernambuco (1630).
 
 ### Resumo
 
@@ -31,6 +35,10 @@ Abra o `index.html` no navegador, com dois cliques. Ele precisa de internet para
 **Sacro Império ≠ Habsburgo.** O Império, de Carlos Magno (800) e Oto I (962), era um mosaico de principados com um imperador eleito. Os Habsburgo são uma família que, a partir de 1438, ganhou quase todas as eleições. A família ficou enorme por casamentos: Maria de Borgonha trouxe os Países Baixos, e Joana de Castela trouxe a Espanha.
 
 **A eleição.** As regras são da Bula de Ouro (1356). Votavam sete eleitores: os arcebispos de Mainz, Colônia e Trier, o rei da Boêmia, o conde palatino do Reno, o duque da Saxônia e o marquês de Brandemburgo. Votavam em Frankfurt e vencia a maioria. O eleito era "Rei dos Romanos" e virava imperador com a coroação. Os Habsburgo ganhavam por serem ricos, por terem o voto da Boêmia desde 1526 e porque compravam votos. Em 1519, Carlos gastou mais de 800 mil florins, em boa parte emprestados pelos Fugger.
+
+**As três frentes de Carlos V.** O homem mais poderoso da Europa, e por isso temido pelos vizinhos, lutou contra a França, contra os otomanos de Solimão e contra os príncipes protestantes. As frentes se cruzavam: a França católica se aliou aos turcos (1536), e a ameaça turca obrigava Carlos a depender dos príncipes alemães, inclusive dos protestantes. Depois da Paz de Augsburgo (1555), abdicou.
+
+**Filipe II.** Herdou a Espanha, a Itália espanhola, os Países Baixos e a América. A prata de Potosí (1545) pagava a frota e os exércitos. O Mediterrâneo era disputado com os otomanos, não controlado: depois de Lepanto (1571), o mar ficou dividido entre o oeste espanhol e o leste turco.
 
 **A cadeia até o Brasil:**
 1. Em 1556, os Países Baixos ficam com Filipe II.
@@ -43,6 +51,8 @@ Abra o `index.html` no navegador, com dois cliques. Ele precisa de internet para
 ### Perguntas para pensar
 
 1. Por que um conflito religioso no norte da Europa chega aos engenhos de Pernambuco?
+1. Qual das três frentes mais impediu Carlos V de vencer as outras duas?
+1. Um império enorme, rico em prata e com inimigos em todo lado: isso faz de Filipe II forte ou vulnerável?
 2. Se Portugal não tivesse perdido o rei em 1578, o Brasil teria sido invadido do mesmo jeito?
 3. O que pesou mais na revolta holandesa: religião, impostos ou comércio?
 4. Por que uma empresa privada, a WIC, e não o governo holandês, faz a guerra no Brasil?
