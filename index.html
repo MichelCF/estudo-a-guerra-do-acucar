@@ -14,7 +14,7 @@
   --paper:#f2e8cf; --paper-deep:#e8dbbb; --sea:#ece2c6; --land:#f5eddb;
   --ink:#33231a; --ink-soft:#5e4a37; --ink-faint:#776350; --rule:#b9a582;
   --esp:#ad3b33; --aus:#6c4a8c; --pro:#3f7f4a; --cat:#bf8526; --hre:#bf8526; --nl:#d4711f; --fra:#3d4f95; --oto:#24767e; --dot:#33231a;
-  --wash:.32; --wash-part:.13; --band:.62; --band-part:.3;
+  --wash:.44; --wash-part:.2; --band:.78; --band-part:.42;
   --display:"IM Fell English", "EB Garamond", Georgia, serif;
   --display-sc:"IM Fell English SC", "IM Fell English", Georgia, serif;
   --text:"EB Garamond", Georgia, serif;
@@ -26,7 +26,7 @@
     --paper:#2a2119; --paper-deep:#221a13; --sea:#231b14; --land:#2f251b;
     --ink:#ecdfc2; --ink-soft:#c9b896; --ink-faint:#a8977c; --rule:#5c4c39;
     --esp:#e0674f; --aus:#a888d6; --pro:#76b86e; --cat:#e0aa4a; --hre:#e0aa4a; --nl:#f0913a; --fra:#7f92dd; --oto:#4fb3b8; --dot:#ecdfc2;
-    --wash:.30; --wash-part:.12; --band:.7; --band-part:.35;
+    --wash:.42; --wash-part:.19; --band:.85; --band-part:.48;
     color-scheme: dark;
   }
 }
@@ -35,7 +35,7 @@
   --paper:#2a2119; --paper-deep:#221a13; --sea:#231b14; --land:#2f251b;
   --ink:#ecdfc2; --ink-soft:#c9b896; --ink-faint:#a8977c; --rule:#5c4c39;
   --esp:#e0674f; --aus:#a888d6; --pro:#76b86e; --cat:#e0aa4a; --hre:#e0aa4a; --nl:#f0913a; --fra:#7f92dd; --oto:#4fb3b8; --dot:#ecdfc2;
-  --wash:.30; --wash-part:.12; --band:.7; --band-part:.35;
+  --wash:.42; --wash-part:.19; --band:.85; --band-part:.48;
   color-scheme: dark;
 }
 *{box-sizing:border-box}
@@ -97,8 +97,10 @@ figure.plate svg.map{display:block;width:100%;height:auto;user-select:none}
 .turn button:hover{border-bottom-color:var(--ink);color:var(--esp)}
 .turn button svg{width:22px;height:12px}
 
-.leaf{transition:opacity .34s cubic-bezier(.16,1,.3,1),transform .34s cubic-bezier(.16,1,.3,1),filter .34s cubic-bezier(.16,1,.3,1)}
-.turning .leaf{opacity:0;transform:translateX(-10px);filter:blur(2px);transition-duration:.14s;transition-timing-function:ease-in}
+/* Virar a página: o conteúdo troca na hora e só entra com um leve deslize, sem apagar a página antes. */
+@keyframes entra{from{opacity:.6;transform:translateX(var(--dx,6px))}to{opacity:1;transform:none}}
+.turned #leaf{animation:entra .24s cubic-bezier(.16,1,.3,1)}
+.turned.back #leaf{--dx:-6px}
 
 .tip{position:absolute;z-index:5;pointer-events:none;max-width:300px;background:var(--paper);border:1px solid var(--ink);padding:10px 12px 11px;font-size:15.5px;line-height:1.45;color:var(--ink);opacity:0;transform:translateY(4px);transition:opacity .14s,transform .14s;box-shadow:0 10px 24px -10px rgba(30,15,5,.45)}
 .tip.on{opacity:1;transform:none}
@@ -157,7 +159,7 @@ figure.plate svg.map{display:block;width:100%;height:auto;user-select:none}
   .turn{position:static}
   .book{padding:7px}
 }
-@media (prefers-reduced-motion: reduce){ .leaf,.turning .leaf,.tip{transition:none!important;transform:none!important;filter:none!important} }
+@media (prefers-reduced-motion: reduce){ .turned #leaf{animation:none!important}.tip{transition:none!important;transform:none!important} }
 </style>
 </head>
 <body>
@@ -205,8 +207,9 @@ figure.plate svg.map{display:block;width:100%;height:auto;user-select:none}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script id="mapas-js" src="mapas.js" async></script>
 <script>
+// DADOS:inicio (lido também por ferramentas/gerar-mapas.mjs)
 const W = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
 const IMG = {
   lutero: W+'9/90/Lucas_Cranach_d.%C3%84._-_Martin_Luther%2C_1528_%28Veste_Coburg%29.jpg/330px-Lucas_Cranach_d.%C3%84._-_Martin_Luther%2C_1528_%28Veste_Coburg%29.jpg',
@@ -689,6 +692,7 @@ const S = [
 <p><b>Ligação minha.</b> A guerrilha impediu os holandeses de controlar o Recôncavo, onde estavam os engenhos. Tomar o porto sem os engenhos não dá açúcar, e para a WIC, que era negócio além de guerra, a ocupação virava prejuízo.</p>`,
    q:'A guerrilha sozinha teria expulsado os holandeses de Salvador, ou só os manteve presos até a armada chegar?' }
 ];
+// DADOS:fim
 
 const ROM = n => [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce((s,[v,r]) => { while(n>=v){s+=r;n-=v} return s }, '');
 const root = document.documentElement;
@@ -702,24 +706,21 @@ const svg = plate.insert('svg', '.cartouche').attr('class','map').attr('viewBox'
   .attr('role','img').attr('aria-label','Mapa da prancha');
 const defs = svg.append('defs');
 defs.append('clipPath').attr('id','mapclip').append('rect').attr('x',IN).attr('y',IN).attr('width',VW-2*IN).attr('height',VH-2*IN);
-const proj = d3.geoMercator();
+const proj = d3.geoMercator().clipExtent([[-60,-60],[1060,840]]);
 const path = d3.geoPath(proj);
 const seaRect = svg.append('rect').attr('x',IN).attr('y',IN).attr('width',VW-2*IN).attr('height',VH-2*IN);
 const gMap = svg.append('g').attr('clip-path','url(#mapclip)');
 const gRings = gMap.append('g'), gLand = gMap.append('g'), gBand = gMap.append('g'), gCoast = gMap.append('g'), gGrat = gMap.append('g'), gSeas = gMap.append('g'), gRoutes = gMap.append('g'), gPts = gMap.append('g');
 const gFrame = svg.append('g'), gRose = svg.append('g');
 const tip = document.getElementById('tip');
-let i = 0, feats = [], coastMesh = null, ready = false;
-// Contorno detalhado (escala 1:10m), carregado só para pranchas muito aproximadas.
-let hi = null, hiLoading = false; const hiMesh = {};
-const isDetail = s => s.box[1][0] - s.box[0][0] < 6;
-// Descarta polígonos com o sentido invertido (área maior que meio globo), que cobririam o mapa inteiro.
-const prepFeats = fs => fs.filter(d => d3.geoCentroid(d)[1] > -60 && d3.geoArea(d) < 2*Math.PI).map(d => (d.__b = d3.geoBounds(d), d));
+// Os contornos de cada prancha vêm prontos de mapas.js (ferramentas/gerar-mapas.mjs),
+// já projetados e simplificados na escala dela: a página só pinta.
+let i = 0, MAPAS = null;
 
 function fit(box){
   proj.fitExtent([[IN+6,IN+6],[VW-IN-6,VH-IN-6]], {type:'MultiPoint', coordinates:[box[0],[box[1][0],box[0][1]],box[1],[box[0][0],box[1][1]]]});
 }
-const nameOf = d => ALIAS[d.properties.name] || d.properties.name;
+const nameOf = n => ALIAS[n] || n;
 function keyOf(name){ const f = S[i].f; for (const k in f) if (f[k].includes(name)) return k; return null; }
 
 function drawFrame(){
@@ -794,8 +795,8 @@ function tipHTML(title, text, img){
   const body = `<div><b>${esc(title)}</b>${text ? esc(text) : ''}${img ? `<span class="cred">${esc(CRED[img])}</span>` : ''}</div>`;
   return img ? `<div class="row"><img src="${IMG[img]}" alt="${esc(CRED[img])}">${body}</div>` : body;
 }
-function countryTip(ev, d){
-  const n = nameOf(d), info = S[i].info[n];
+function countryTip(ev, n){
+  const info = S[i].info[n];
   gLand.selectAll('.hot').classed('hot', false);
   d3.select(ev.currentTarget).classed('hot', true);
   showTip(info ? tipHTML(info[0], info[1]) : tipHTML(PT[n] || n, ''), ev);
@@ -806,47 +807,35 @@ function paintMap(){
   fit(s.box);
   const sea = css('sea'), land = css('land'), ink = css('ink');
   seaRect.attr('fill', sea);
-  if (ready){
-    if (isDetail(s) && !hi && !hiLoading){
-      hiLoading = true;
-      d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-10m.json').then(w => {
-        hi = { w, feats: prepFeats(topojson.feature(w, w.objects.countries).features) };
-        if (isDetail(S[i])) paintMap();
-      }).catch(() => {});
-    }
-    const useHi = isDetail(s) && hi;
-    const [vL, vT] = proj.invert([0, 0]), [vR, vB] = proj.invert([VW, VH]);
-    const vis = (useHi ? hi.feats : feats).filter(d => { const [[l,b],[r,t]] = d.__b;
-      if (t < vB - 3 || b > vT + 3) return false;
-      return l > r ? (r >= vL - 3 || l <= vR + 3) : (r >= vL - 3 && l <= vR + 3); });
-    let mesh = coastMesh;
-    if (useHi){
-      if (!hiMesh[i]){ const ids = new Set(vis.map(d => d.id));
-        hiMesh[i] = topojson.mesh(hi.w, hi.w.objects.countries, (a, b) => a === b && ids.has(a.id)); }
-      mesh = hiMesh[i];
-    }
+  const M = MAPAS && MAPAS[JSON.stringify(s.box)];
+  if (MAPAS && !M) console.warn('Prancha sem desenho em mapas.js: rode ferramentas/gerar-mapas.mjs');
+  if (M){
+    const coastD = M.coast;
     const rings = [22,16,11,6.5];
     gRings.selectAll('path').data(rings.flatMap(w => [[w,'ink'],[w-1.1,'sea']])).join('path')
       .attr('class', d => d[1]==='ink' ? 'coast-ink' : 'coast-sea')
       .attr('stroke-width', d => d[0]).attr('stroke-opacity', d => d[1]==='ink' ? .22 : 1)
-      .attr('d', path(mesh));
+      .attr('d', coastD);
     const wash = num('wash'), part = num('wash-part'), band = num('band'), bandPart = num('band-part');
-    gLand.selectAll('path').data(vis).join('path').attr('class','land')
-      .attr('d', path)
-      .classed('has-info', d => !!s.info[nameOf(d)])
-      .attr('fill', d => { const k = keyOf(nameOf(d)); if (!k) return land;
-        return d3.interpolateRgb(land, css(colorKey(k)))(k.endsWith('_l') ? part : wash); })
-      .on('mouseenter', countryTip).on('mousemove', moveTip).on('mouseleave', hideTip)
-      .on('click', (ev,d) => { ev.stopPropagation(); countryTip(ev,d); });
-    defs.selectAll('clipPath.cc').data(vis).join(en => { const c = en.append('clipPath').attr('class','cc').attr('id',(d,k)=>'cc'+k); c.append('path'); return c; })
-      .select('path').attr('d', path);
-    gBand.selectAll('path').data(vis).join('path').attr('class','band')
-      .attr('clip-path', (d,k) => `url(#cc${k})`)
-      .attr('d', path)
-      .attr('stroke', d => { const k = keyOf(nameOf(d)); return k ? css(colorKey(k)) : 'none'; })
-      .attr('stroke-width', d => { const k = keyOf(nameOf(d)); return k && k.endsWith('_l') ? 7 : 11; })
-      .attr('stroke-opacity', d => { const k = keyOf(nameOf(d)); return k && k.endsWith('_l') ? bandPart : band; });
-    gCoast.selectAll('path').data([mesh]).join('path').attr('class','coastline').attr('d', path);
+    const pal = {}, col = k => pal[k] || (pal[k] = css(colorKey(k)));
+    const keyed = M.c.map(([n, d]) => ({n: nameOf(n), d, k: keyOf(nameOf(n))}));
+    gLand.selectAll('path').data(keyed).join('path').attr('class','land')
+      .attr('d', o => o.d)
+      .classed('has-info', o => !!s.info[o.n])
+      .attr('fill', o => o.k ? d3.interpolateRgb(land, col(o.k))(o.k.endsWith('_l') ? part : wash) : land)
+      .on('mouseenter', (ev,o) => countryTip(ev,o.n)).on('mousemove', moveTip).on('mouseleave', hideTip)
+      .on('click', (ev,o) => { ev.stopPropagation(); countryTip(ev,o.n); });
+    // A faixa de cor por dentro da fronteira só nos países pintados.
+    const colored = keyed.filter(o => o.k);
+    defs.selectAll('clipPath.cc').data(colored).join(en => { const c = en.append('clipPath').attr('class','cc').attr('id',(o,k)=>'cc'+k); c.append('path'); return c; })
+      .select('path').attr('d', o => o.d);
+    gBand.selectAll('path').data(colored).join('path').attr('class','band')
+      .attr('clip-path', (o,k) => `url(#cc${k})`)
+      .attr('d', o => o.d)
+      .attr('stroke', o => col(o.k))
+      .attr('stroke-width', o => o.k.endsWith('_l') ? 7 : 11)
+      .attr('stroke-opacity', o => o.k.endsWith('_l') ? bandPart : band);
+    gCoast.selectAll('path').data([coastD]).join('path').attr('class','coastline').attr('d', d => d);
     gGrat.selectAll('path').data([d3.geoGraticule().step([5,5])()]).join('path').attr('class','grat').attr('d', path);
     const seas = SEAS.map(o => ({...o, xy: proj(o.ll)})).filter(o => o.xy[0] > IN+150 && o.xy[0] < VW-IN-150 && o.xy[1] > IN+40 && o.xy[1] < VH-IN-30
       && !(o.xy[0] < VW*0.5 && o.xy[1] < VH*0.32) && !(o.xy[0] > VW-IN-260 && o.xy[1] > VH-IN-190));
@@ -885,7 +874,7 @@ function fillText(){
   d3.select('#legend').html(s.leg.map(([k,l,shape]) => {
     const base = css(colorKey(k)), land = css('land');
     if (shape === 'rota') return `<li><span class="swatch rota" style="border-top-color:${base}"></span>${esc(l)}</li>`;
-    const fill = shape ? base : d3.interpolateRgb(land, base)(k.endsWith('_l') ? .3 : .62);
+    const fill = shape ? base : d3.interpolateRgb(land, base)(k.endsWith('_l') ? .4 : .74);
     return `<li><span class="swatch ${shape?'pin':''}" style="background:${fill}"></span>${esc(l)}</li>`; }).join(''));
   d3.select('#c-title').text(s.short);
   d3.select('#c-anno').text('Anno ' + s.anno);
@@ -896,16 +885,16 @@ function fillText(){
   d3.select('#index').selectAll('button').attr('aria-current', (d,k) => k === i ? 'true' : 'false');
 }
 
-let turning = false;
 function go(k, opts = {}){
   k = (k + S.length) % S.length;
   if (k === i && !opts.force) return;
-  const book = document.getElementById('spread');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const apply = () => { i = k; hideTip(); fillText(); paintMap(); if (!opts.noHash) history.replaceState(null, '', '#prancha-' + (i+1)); };
-  if (reduce || opts.instant || turning){ apply(); return; }
-  turning = true; book.classList.add('turning');
-  setTimeout(() => { apply(); requestAnimationFrame(() => { book.classList.remove('turning'); turning = false; }); }, 150);
+  const book = document.getElementById('spread'), back = k < i;
+  i = k; hideTip(); fillText(); paintMap();
+  if (!opts.noHash) history.replaceState(null, '', '#prancha-' + (i+1));
+  if (!opts.instant){
+    book.classList.remove('turned'); void book.offsetWidth;
+    book.classList.toggle('back', back); book.classList.add('turned');
+  }
   if (opts.scroll && innerWidth <= 900) document.querySelector('.book').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
@@ -931,14 +920,11 @@ i = fromHash();
 fillText(); paintMap();
 addEventListener('hashchange', () => go(fromHash(), {noHash:true}));
 
-d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json').then(w => {
-  feats = prepFeats(topojson.feature(w, w.objects.countries).features);
-  coastMesh = topojson.mesh(w, w.objects.countries, (a, b) => a === b);
-  ready = true;
-  paintMap();
-}).catch(() => {
-  d3.select('#comment').insert('p', ':first-child').attr('class','plate-note').text('Não consegui carregar o mapa: ele precisa de internet para baixar os contornos dos países.');
-});
+{ const usa = () => { MAPAS = window.MAPAS; paintMap(); };
+  if (window.MAPAS) usa();
+  else { const el = document.getElementById('mapas-js');
+    el.addEventListener('load', usa);
+    el.addEventListener('error', () => d3.select('#comment').insert('p', ':first-child').attr('class','plate-note').text('Não consegui carregar o desenho dos mapas (mapas.js).')); } }
 </script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+{
+  "name": "gerar-mapas",
+  "private": true,
+  "type": "module",
+  "description": "Gera mapas.json: os contornos de cada prancha, simplificados na escala dela.",
+  "scripts": { "mapas": "node gerar-mapas.mjs" },
+  "dependencies": {
+    "d3-geo": "3.1.1",
+    "topojson-client": "3.1.0",
+    "topojson-simplify": "3.0.3",
+    "world-atlas": "2.0.2"
+  }
+}

@@ -6,7 +6,7 @@ O livro não está aqui. São só as anotações e os mapas feitos durante o est
 
 ## Como abrir o atlas
 
-No ar em **https://estudo-a-guerra-do-acucar.vercel.app**. Também abre localmente, com dois cliques no `index.html`, mas precisa de internet para baixar os contornos dos países e os retratos.
+No ar em **https://estudo-a-guerra-do-acucar.vercel.app**. Também abre localmente, com dois cliques no `index.html`; só os retratos e a biblioteca D3 vêm da internet.
 
 A página é um atlas aberto: a prancha com o mapa à esquerda e o comentário à direita. No celular, um embaixo do outro.
 
@@ -105,5 +105,13 @@ As pranchas seguem a ordem das datas, agrupadas em quatro partes do capítulo. A
 ## Créditos
 
 - Retratos: Wikimedia Commons, obras em domínio público.
-- Contornos dos países: Natural Earth, pelo pacote `world-atlas`. Usam fronteiras de hoje, como aproximação. As pranchas muito aproximadas, como as de Spilbergen e da Bahia, carregam o contorno em escala 1:10m.
+- Contornos dos países: Natural Earth, pelo pacote `world-atlas`. Usam fronteiras de hoje, como aproximação. As pranchas muito aproximadas, como as de Spilbergen e da Bahia, usam o contorno em escala 1:10m.
+
+## Como os mapas são desenhados
+
+O desenho de cada prancha é feito uma vez e fica salvo em `mapas.js`. É o contorno já projetado e simplificado na escala dela, então a página só pinta e a folha vira na hora. Quando entra uma prancha nova ou muda o enquadramento de uma (o `box`), é preciso gerar de novo:
+
+```bash
+cd ferramentas && npm install && npm run mapas
+```
 - Pinturas e gravuras: gravura da viagem de Spilbergen (1619), Abraham Janssens (1614), Andrés López Polanco (c. 1617), ateliê de Michiel van Mierevelt, Andries van Eertvelt (c. 1624) e Juan Bautista Maíno (1635), Wikimedia Commons.
