@@ -235,7 +235,8 @@ const LL = {
   hei:[8.69,49.4], ber:[13.4,52.52], gan:[3.72,51.05], tor:[-5.0,41.5], mad:[-3.7,40.42], yus:[-5.74,40.1],
   lis:[-9.14,38.72], alc:[-5.9,35.0], ams:[4.9,52.37], del:[4.36,52.01], bru:[4.35,50.85], ssa:[-38.5,-12.97], rec:[-34.88,-8.05],
   pav:[9.16,45.19], moh:[18.68,45.99], tun:[10.18,36.81], aug:[10.9,48.37], ist:[28.98,41.01], lep:[21.2,38.25], par:[2.35,48.86], nor:[5.6,52.6],
-  gda:[18.65,54.35], ban:[106.15,-6.02], mou:[-1.25,5.1], gui:[-58.3,6.8], cor:[-27,33]
+  gda:[18.65,54.35], ban:[106.15,-6.02], mou:[-1.25,5.1], gui:[-58.3,6.8], cor:[-27,33],
+  mdr:[-16.9,32.65], stp:[6.6,0.3], sdo:[-69.9,18.5], ven:[12.34,45.44], ant:[4.4,51.22]
 };
 const PT = {
   'Spain':'Espanha','Portugal':'Portugal','France':'França','Italy':'Itália','Germany':'Alemanha','Austria':'Áustria',
@@ -494,6 +495,39 @@ const S = [
 <p>Sobre o crédito: em Lisboa a usura era proibida pela Igreja e pela lei, e se contornava com letras de câmbio, sociedades e adiantamentos sobre a safra. Em Amsterdã, protestante, o juro moderado entre comerciantes era aceito. Muitos dos "mercadores portugueses de Amsterdã" eram judeus e cristãos-novos fugidos da Inquisição, com parentes em Lisboa e no Brasil.</p>
 <p><b>Nota do leitor.</b> Não mudou muito: o Brasil ainda é uma grande máquina de commodity. Caio Prado Júnior chamou isso de "sentido da colonização" (<i>Formação do Brasil Contemporâneo</i>, 1942): uma colônia organizada para abastecer o mercado de fora.</p>`,
    q:'Se os holandeses tivessem ficado com Pernambuco, teriam trazido o refino para cá?' },
+
+ { d:'Por volta de 1600', anno:'MDC', t:'Quem produzia e quem refinava', short:'O mapa do açúcar', box:[[-75,-18],[38,58]],
+   leg:[['esp','Maior fornecedor da Europa'],['cat_l','Produtores antigos ou menores'],['nl','Centros de refino'],['nl_l','Refino menor'],['esp','A produção muda para o oeste','rota'],['nl','O refino muda para o norte','rota']],
+   f:{esp:['Brazil'], cat_l:['Cyprus','Egypt','São Tomé and Principe','Dominican Rep.','Haiti','Mexico'], nl:['Netherlands','Belgium'], nl_l:['Germany']},
+   info:{
+     'Brazil':['Brasil','Por volta de 1600, o maior fornecedor de açúcar para a Europa, com folga. Engenhos: algumas dezenas em 1570, mais de cem no fim do século, algumas centenas por volta de 1630. Pernambuco à frente, Bahia em seguida.'],
+     'Cyprus':['Mediterrâneo','Produtor da Idade Média, para onde os árabes levaram a cana. Em declínio no século XVI.'],
+     'Egypt':['Mediterrâneo','Produtor da Idade Média, para onde os árabes levaram a cana. Em declínio no século XVI.'],
+     'São Tomé and Principe':['São Tomé','Engenho grande e trabalho de africanos escravizados: o modelo que vai para o Brasil. Em queda no fim do século XVI.'],
+     'Dominican Rep.':['São Domingos','Engenhos espanhóis desde o começo do século XVI, mas pouco açúcar para exportar.'],
+     'Haiti':['São Domingos','Engenhos espanhóis desde o começo do século XVI, mas pouco açúcar para exportar.'],
+     'Mexico':['Nova Espanha','Tinha engenhos, mas produzia pouco para exportar. A Espanha estava concentrada na prata.'],
+     'Netherlands':['Províncias Unidas','Amsterdã herda o refino de Antuérpia depois de 1585. No começo do século XVII já tem dezenas de refinarias.'],
+     'Belgium':['Antuérpia','Centro do refino no século XVI, até a Espanha retomar a cidade em 1585 e os holandeses fecharem o rio Escalda.'],
+     'Germany':['Hamburgo','Outro centro de refino, que recebe parte do mesmo fluxo.'],
+     'Portugal':['Portugal','Lisboa recebe o açúcar do Brasil, da Madeira e de São Tomé e o reexporta para o norte.'],
+     'Spain':['Espanha','As Canárias, espanholas, produziam açúcar no século XVI.']
+   },
+   p:[{k:'rec',t:'Pernambuco e Bahia',lab:'Brasil',x:'O centro da produção de açúcar para a Europa por volta de 1600.',a:'end'},
+      {k:'mdr',t:'Madeira',x:'A grande produtora por volta de 1500, com as Canárias ao lado. Em queda depois de meados do século XVI.',a:'end'},
+      {k:'stp',t:'São Tomé',x:'Ilha portuguesa onde se monta o modelo de engenho com trabalho escravizado.'},
+      {k:'sdo',t:'São Domingos',x:'Os primeiros engenhos da América, espanhóis. Pouco peso na exportação.'},
+      {k:'ven',t:'Veneza',x:'Centro do refino no fim da Idade Média, com o açúcar do Mediterrâneo.'},
+      {k:'ant',t:'Antuérpia',x:'Centro do refino no século XVI. Em 1585 a Espanha retoma a cidade, e o refino foge para o norte.',a:'end'},
+      {k:'ams',t:'Amsterdã',x:'Herda o refino de Antuérpia. Dezenas de refinarias no começo do século XVII.'}],
+   r:[{c:'esp',pts:[[33,35],[15,37],[-5.6,36],'mdr',[-20,22],[-20,8],[-8,1],'stp',[-14,-6],'rec']},
+      {c:'nl',pts:['ven',[9,48],'ant','ams']}],
+   body:`<p><b>Acréscimo: este quadro não vem do livro.</b> Os números da época são estimativas de historiadores. Aqui fica a ordem de grandeza.</p>
+<p><b>A produção muda para o oeste.</b> Os árabes levaram a cana ao Mediterrâneo. No século XV e no começo do XVI, as ilhas do Atlântico tomam a frente: a Madeira, as Canárias e São Tomé, onde se monta o modelo que vai para o Brasil, com engenho grande e trabalho de africanos escravizados. A partir de 1570, mais ou menos, o Brasil vira o maior fornecedor da Europa, com folga.</p>
+<p><b>O refino muda para o norte.</b> Veneza no fim da Idade Média, Antuérpia no século XVI, e Amsterdã depois de 1585, quando a Espanha retoma Antuérpia e os holandeses fecham o Escalda. Hamburgo também refina.</p>
+<p><b>Um cuidado.</b> Índia e China produziam muito açúcar, talvez mais que todo o Atlântico, mas para a própria Ásia. O Brasil era o centro do açúcar para o mercado europeu, não necessariamente para o mundo.</p>
+<p>Por volta de 1600, a cadeia europeia era quase uma linha só: Brasil, Lisboa, Amsterdã. Cortado o elo de Lisboa, os holandeses perdem a matéria-prima de uma indústria que tinha acabado de mudar para a casa deles.</p>`,
+   q:'Se o refino tivesse ficado em Antuérpia, que voltou a ser espanhola, os holandeses teriam o mesmo interesse no Brasil?' },
 
  { d:'1585 a 1602', anno:'MDLXXXV', t:'Do embargo às colônias', short:'Embargo e colônias', box:[[-62,-38],[122,66]],
    leg:[['esp','Coroa de Filipe II'],['nl','Províncias Unidas'],['nl_l','Onde os holandeses vão buscar comércio'],['nl','Viagens holandesas','rota']],
