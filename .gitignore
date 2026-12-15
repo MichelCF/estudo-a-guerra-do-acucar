@@ -1,2 +1,5 @@
 .claude/
 .impeccable/
+.vercel/
+.vercel
+.env*
